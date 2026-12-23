@@ -7,7 +7,7 @@ O [SuperOrion](https://enzofelyx-dev.vercel.app/apps/superorion) é o meu orques
 ## Como funciona
 
 1. Cada tarefa sai do histórico de um projeto meu que já é público. O código volta ao commit anterior à mudança.
-2. O `orion avaliar` entrega o mesmo pedido a três variantes, sempre numa cópia limpa e sem o histórico.
+2. O `orion avaliar` entrega o mesmo pedido às variantes abaixo, sempre numa cópia limpa e sem o histórico.
 3. O medidor aplica as mudanças do agente em outra cópia e roda **testes que ele nunca viu**.
 
 | Variante | O que tem |
@@ -15,6 +15,7 @@ O [SuperOrion](https://enzofelyx-dev.vercel.app/apps/superorion) é o meu orques
 | `puro` | Claude Code só com a tarefa e as regras do projeto |
 | `completo` | SuperOrion inteiro: agentes, referências, aprendizados e revisor |
 | `sem-revisor` | Igual ao completo, menos o revisor |
+| `leve` | SuperOrion com um agente só; o revisor entra apenas em mudança delicada ou grande |
 
 ## O que conta como acerto
 
@@ -26,6 +27,14 @@ Estas regras foram escritas antes da primeira execução:
 - **Fora do escopo:** arquivos de código alterados que a tarefa não pedia. É informado, mas não muda a nota.
 - Nenhuma execução é repetida nem descartada, e todas aparecem no relatório.
 
+## Qualidade
+
+Passar nos testes não diz se o código ficou bom. O `evals qualidade` conta, no que a mudança trouxe ao código do app: `any`, `catch` que não trata o erro (só comentário conta como vazio) e cor fixa fora do arquivo de cores. Também diz se vieram testes. É uma contagem por texto, sem julgar o resto do código, e não muda a nota. Entrou depois das rodadas `piloto` e `dificeis`.
+
+## Meta do modo leve
+
+Escrita antes da primeira execução dele: acertar as 5 tarefas, custar por acerto até 1,3 vez o `puro` e não quebrar mais regras de qualidade que o `completo`. Se falhar, o resultado sai do mesmo jeito.
+
 ## Rodar
 
 Precisa de [uv](https://docs.astral.sh/uv/), Node 22 ou mais novo e git.
@@ -35,6 +44,8 @@ uv sync
 uv run evals validar                 # os testes ocultos falham antes e passam com a solução real
 uv run evals rodar piloto --teto 10  # GASTA TOKENS; precisa do SuperOrion instalado
 uv run evals medir piloto            # dá as notas e escreve resultados/piloto/
+uv run evals qualidade piloto        # conta regras de qualidade quebradas; só lê os patches
+uv run evals rodar leve --teto 6 --variante leve  # só uma variante
 uv run evals --tarefa marketplace-sessao-cai rodar dificeis --teto 5  # só algumas tarefas
 uv run evals busca perguntas.json    # mede a busca de aprendizados; usa só o Ollama
 ```
