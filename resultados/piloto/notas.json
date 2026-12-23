@@ -1,0 +1,107 @@
+[
+  {
+    "run": "completo-2026-12-23T21-06-41-610Z-59ac37d8",
+    "task": "marketplace-filtro-vazio",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.6118241,
+    "duration_s": 171.012,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-23T21-05-51-668Z-643bbfad",
+    "task": "marketplace-filtro-vazio",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.28475310000000004,
+    "duration_s": 34.758,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "sem-revisor-2026-12-23T21-09-49-797Z-a06935dc",
+    "task": "marketplace-filtro-vazio",
+    "variant": "sem-revisor",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.404056925,
+    "duration_s": 106.486,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-23T21-11-52-829Z-ac59a5dc",
+    "task": "memory-contagem-abandonada",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.44297322499999997,
+    "duration_s": 124.884,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-23T21-17-00-100Z-5d1b32c8",
+    "task": "memory-contagem-abandonada",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.24206570000000002,
+    "duration_s": 47.511,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "sem-revisor-2026-12-23T21-14-15-965Z-f46fda51",
+    "task": "memory-contagem-abandonada",
+    "variant": "sem-revisor",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.527261685,
+    "duration_s": 146.279,
+    "out_of_scope": [],
+    "web_uses": 0
+  }
+]
