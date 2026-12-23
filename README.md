@@ -35,6 +35,15 @@ Passar nos testes não diz se o código ficou bom. O `evals qualidade` conta, no
 
 Escrita antes da primeira execução dele: acertar as 5 tarefas, custar por acerto até 1,3 vez o `puro` e não quebrar mais regras de qualidade que o `completo`. Se falhar, o resultado sai do mesmo jeito.
 
+## Confirmação do modo leve
+
+Escrita antes de rodar. Duas tarefas novas, de outro app meu (o Pinny), só com `puro` e `leve`, uma execução de cada. O modo leve não mudou depois da rodada `leve`. Meta: acertar as 2, custar por acerto até 1,3 vez o `puro` e não quebrar mais regras de qualidade do que ele. Se falhar, o resultado sai do mesmo jeito.
+
+- `pinny-titulo-inventado`: a IA do iPhone punha no cartão palavras que a pessoa não disse.
+- `pinny-prazo-parado`: o prazo do cartão não acompanhava o relógio com a tela aberta.
+
+Além da solução real, conferi que os testes ocultos das duas aceitam uma segunda solução certa, escrita de outro jeito.
+
 ## Rodar
 
 Precisa de [uv](https://docs.astral.sh/uv/), Node 22 ou mais novo e git.
@@ -82,6 +91,7 @@ As duas execuções do `leve` com revisor custaram US$ 0,49 e US$ 0,48; as três
 
 - O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
 - Nas três tarefas difíceis (`marketplace-sessao-cai`, `marketplace-conta-anterior` e `marketplace-lembrete-atrasado`), o projeto ainda não tinha testes, lint nem script de tipos. Quem decide são só os testes ocultos, e o Jest é instalado só na cópia do medidor.
+- O `CLAUDE.md` do Pinny nessas versões tem mais de 100 mil caracteres, e toda variante o lê: o custo dessas duas tarefas não se compara com o das outras.
 - As perguntas da busca ficam fora daqui, porque citam as minhas notas. O resultado traz só as contas.
 - As tarefas são de apps meus, em React Native. O resultado pode ser outro em projetos diferentes.
 - As soluções são públicas no GitHub. O agente não recebe o histórico, e a rede dos comandos dele só alcança o npm e a Expo, mas a busca na web do Claude Code não passa por esse bloqueio. O relatório mostra quantas buscas houve em cada execução, para eu ler as que tiverem alguma.

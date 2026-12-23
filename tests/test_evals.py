@@ -4,7 +4,14 @@ from pathlib import Path
 
 import pytest
 
-from superorion_evals.grading import Grade, HiddenResult, count_web_uses, outside_scope, parse_jest
+from superorion_evals.grading import (
+    Grade,
+    HiddenResult,
+    count_web_uses,
+    outside_scope,
+    parse_jest,
+    required_checks,
+)
 from superorion_evals.metrics import summarize_all
 from superorion_evals.quality import measure_quality, quality_report
 from superorion_evals.report import build_report
@@ -25,7 +32,7 @@ def finish(task: Task, variant: str, output: Path, cost: float | None) -> None:
 
 
 def test_tasks_do_not_leak_the_hidden_side() -> None:
-    assert len(TASKS) == 5
+    assert len(TASKS) == 7
     for task in TASKS:
         text = task.orion_file.read_text()
         assert task.solution not in text and "oculto" not in text
@@ -49,6 +56,15 @@ def test_scope_ignores_docs_and_tests() -> None:
     task = replace(TASKS[0], scope=("src/game/**",))
     changed = ["src/game/a/b.ts", "CHANGELOG.md", "todo.md", "src/x/__tests__/x.test.ts", "package.json"]
     assert outside_scope(changed, task) == ("package.json",)
+
+
+def test_required_checks_count_inside_a_monorepo() -> None:
+    checks = [
+        {"script": "lint (mobile/App)", "ok": False},
+        {"script": "typecheck", "ok": True},
+        {"script": "test (mobile/App)", "ok": False},
+    ]
+    assert required_checks(checks) == {"lint (mobile/App)": False, "typecheck": True}
 
 
 def test_web_uses_come_from_the_trace() -> None:
