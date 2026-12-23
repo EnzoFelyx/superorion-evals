@@ -91,6 +91,27 @@ As duas execuções do `leve` com revisor custaram US$ 0,49 e US$ 0,48; as três
 
 Uma observação dessa rodada, feita depois do resultado e que não muda a nota: as 2 execuções do `puro` entregaram o `npm test` do projeto falhando, por testes desatualizados ou mal escritos, sem defeito conhecido no app. As 2 do `leve` entregaram tudo passando, porque o `orion` devolveu a falha uma vez. São só 2 casos.
 
+## O revisor
+
+`evals revisoes` mede só o agente revisor do SuperOrion: ele acha o defeito, e quantas vezes reclama à toa?
+
+São 20 mudanças reais dos meus apps, em `revisoes/`: 14 com um defeito que eu plantei (um por mudança) e 6 como foram feitas. O revisor recebe a mudança ainda sem commit, sem os testes dela, e não sabe que há defeitos plantados.
+
+- **Defeito justo:** lint, tipos e testes que o projeto já tinha não podem acusá-lo. `evals revisoes validar` confere.
+- **Duas variantes:** `revisor`, com o agente e as regras do SuperOrion, e `simples`, o Claude Code com o mesmo pedido, o mesmo modelo e as mesmas ferramentas.
+- **Achou:** apontou o arquivo certo e citou o problema. Quando só um dos dois bate, eu leio e decido, e a decisão fica em `resultados/<rodada>/conferencia.json`. Os "achou" também são lidos, porque a pista pode bater por acaso.
+- **Alarme falso:** achado errado numa das 6 mudanças sem defeito plantado. Achado certo nelas não conta contra o revisor.
+
+```bash
+uv run evals revisoes validar                     # não gasta tokens
+uv run evals revisoes rodar revisor-1 --teto 15   # GASTA TOKENS, até US$ 1 por revisão
+uv run evals revisoes medir revisor-1
+```
+
+**Metas, escritas antes de rodar:** o `revisor` acha pelo menos 10 dos 14 defeitos, dá alarme falso em no máximo 2 das 6 mudanças e acha pelo menos 2 defeitos a mais que o `simples`. Se falhar, o resultado sai do mesmo jeito.
+
+O que esta medição não mostra: os defeitos são meus, e não de um agente; o revisor roda sozinho, e no SuperOrion ele é chamado por outro agente, que lhe passa as referências; e é uma execução de cada.
+
 ## Limites
 
 - O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
