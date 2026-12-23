@@ -52,6 +52,11 @@ tarefas/<id>/
   ocultos/       os testes que o agente não vê
 ```
 
+## Rodadas
+
+- **piloto:** 2 tarefas, 3 variantes, uma execução de cada.
+- **dificeis:** 3 tarefas, 3 variantes, uma execução de cada. Tem duas notas, porque o teste oculto de `marketplace-sessao-cai` estava errado: ele reprovava a solução que cria um segundo cliente axios só para renovar o token, e o pedido não proibia isso. Só vi o erro depois do resultado, lendo as execuções reprovadas. A nota original está em `resultados/dificeis-nota-original/`, e a nota com o teste corrigido, das mesmas execuções, em `resultados/dificeis/`. O teste de `marketplace-conta-anterior` tinha a mesma falha, sem efeito na nota, e também foi corrigido.
+
 ## Limites
 
 - O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
