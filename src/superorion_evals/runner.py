@@ -4,16 +4,20 @@ import json
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
+from typing import Protocol
 
 from superorion_evals.tasks import Task
 
 VARIANTS = ("puro", "completo", "sem-revisor", "leve")
 RUN_LIMIT_USD = 3.0
 
-Execute = Callable[[Task, str, Path], None]
+
+class HasId(Protocol):
+    @property
+    def id(self) -> str: ...
 
 
-def plan(tasks: list[Task], variants: tuple[str, ...] = VARIANTS) -> list[tuple[Task, str]]:
+def plan[T: HasId](tasks: list[T], variants: tuple[str, ...] = VARIANTS) -> list[tuple[T, str]]:
     """Cada tarefa começa por uma variante diferente, para nenhuma ser sempre a primeira."""
     order = []
     for index, task in enumerate(tasks):
@@ -26,13 +30,13 @@ def run_dirs(output: Path) -> list[Path]:
     return sorted(file.parent for file in output.glob("*/*/resultado.json"))
 
 
-def spent(output: Path) -> float:
+def spent(output: Path, limit_usd: float = RUN_LIMIT_USD) -> float:
     """Soma o que já foi gasto. Execução sem custo informado conta pelo limite, para nunca somar a menos."""
     total = 0.0
     for folder in output.glob("*/*"):
         result = folder / "resultado.json"
         cost = json.loads(result.read_text())["costUsd"] if result.exists() else None
-        total += RUN_LIMIT_USD if cost is None else cost
+        total += limit_usd if cost is None else cost
     return total
 
 
@@ -42,12 +46,13 @@ def execute_with_orion(task: Task, variant: str, output: Path) -> None:
     subprocess.run([*command, *limits], stdin=subprocess.DEVNULL, check=True)
 
 
-def run_missing(
-    tasks: list[Task],
+def run_missing[T: HasId](
+    tasks: list[T],
     output: Path,
     ceiling_usd: float,
-    execute: Execute = execute_with_orion,
+    execute: Callable[[T, str, Path], None],
     variants: tuple[str, ...] = VARIANTS,
+    limit_usd: float = RUN_LIMIT_USD,
 ) -> list[tuple[str, str]]:
     """Para antes de uma execução que poderia estourar o teto e devolve as que ficaram sem rodar."""
     pending = [
@@ -56,7 +61,7 @@ def run_missing(
         if not list((output / task.id).glob(f"{variant}-20*"))
     ]
     while pending:
-        if spent(output) + RUN_LIMIT_USD > ceiling_usd:
+        if spent(output, limit_usd) + limit_usd > ceiling_usd:
             break
         task, variant = pending.pop(0)
         execute(task, variant, output)

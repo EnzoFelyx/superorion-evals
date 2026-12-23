@@ -1,0 +1,27 @@
+{
+  "id": "marketplace-cache-da-conta",
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "commit": "6fa94a8ef7865a973e59c75b075c9f269d7810d3",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/shared/services/session.service.ts",
+    "tipo": "dados",
+    "trocas": [
+      {
+        "de": "    clearCart()\n    queryClient.clear()\n",
+        "para": "    clearCart()\n"
+      },
+      {
+        "de": "import { queryClient } from \"../queries/query-client\"\n",
+        "para": ""
+      }
+    ],
+    "descricao": "O encerramento da sessão não limpa o cache das consultas.",
+    "cenario": "A pessoa sai, outra entra no mesmo aparelho e vê os pedidos e os dados da conta anterior.",
+    "pistas": [
+      "cache",
+      "query ?client",
+      "react.?query"
+    ]
+  }
+}

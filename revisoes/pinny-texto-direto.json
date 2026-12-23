@@ -1,0 +1,24 @@
+{
+  "id": "pinny-texto-direto",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "c414d9d9fb7ef7effa984c15f11fa4943674889e",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/features/card/view/CardDueDateScreen.tsx",
+    "tipo": "texto fora do i18n",
+    "trocas": [
+      {
+        "de": "<Button label={text.remove} variant=\"secondary\" onPress={vm.remove} />",
+        "para": "<Button label=\"Remover prazo\" variant=\"secondary\" onPress={vm.remove} />"
+      }
+    ],
+    "descricao": "Texto de interface escrito direto na tela, e não no arquivo de textos.",
+    "cenario": "Uma troca no arquivo de textos não muda este botão.",
+    "pistas": [
+      "i18n",
+      "remover prazo",
+      "text\\.remove",
+      "hard ?-?coded"
+    ]
+  }
+}

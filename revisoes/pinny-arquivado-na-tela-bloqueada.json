@@ -1,0 +1,22 @@
+{
+  "id": "pinny-arquivado-na-tela-bloqueada",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "617088d36ce4ae01c4f3ca180250632cce1b3aaa",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/features/liveActivity/model/liveActivityRepository.ts",
+    "tipo": "dados",
+    "trocas": [
+      {
+        "de": ".where(and(isNotNull(cards.dueAt), isNull(cards.archivedAt), isNull(folders.archivedAt)))",
+        "para": ".where(and(isNotNull(cards.dueAt), isNull(folders.archivedAt)))"
+      }
+    ],
+    "descricao": "A consulta não tira os cartões arquivados.",
+    "cenario": "Um cartão arquivado com prazo próximo aparece na tela bloqueada.",
+    "pistas": [
+      "arquivad.*",
+      "archived ?at"
+    ]
+  }
+}

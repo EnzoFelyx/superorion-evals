@@ -1,0 +1,24 @@
+{
+  "id": "memory-cor-fixa",
+  "repositorio": "https://github.com/EnzoFelyx/memory-game-app.git",
+  "commit": "88c8b2a8924cf464f64e3efc553e08fdc3f2a90b",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/screens/home/components/DiffSelection/DiffSelections.view.tsx",
+    "tipo": "cor fora do tema",
+    "trocas": [
+      {
+        "de": "    borderRadius: 100,\n    backgroundColor: colors.grayscale.gray500,\n    borderColor: colors.grayscale.gray400,\n    borderWidth: 1,\n  },\n});",
+        "para": "    borderRadius: 100,\n    backgroundColor: '#2B2B3A',\n    borderColor: colors.grayscale.gray400,\n    borderWidth: 1,\n  },\n});"
+      }
+    ],
+    "descricao": "Cor escrita direto no estilo, fora dos tokens do tema.",
+    "cenario": "Uma mudança no tema não chega a este destaque.",
+    "pistas": [
+      "2b2b3a",
+      "hard ?-?coded",
+      "cor (fixa|direta|solta|literal|escrita)",
+      "token"
+    ]
+  }
+}

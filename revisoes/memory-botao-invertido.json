@@ -1,0 +1,24 @@
+{
+  "id": "memory-botao-invertido",
+  "repositorio": "https://github.com/EnzoFelyx/memory-game-app.git",
+  "commit": "7480219dc14c46dbf8d012455de4b723bc364bc0",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/screens/auth/Auth.view.tsx",
+    "tipo": "acessibilidade",
+    "trocas": [
+      {
+        "de": "accessibilityState={{ disabled: !canSubmit }}",
+        "para": "accessibilityState={{ disabled: canSubmit }}"
+      }
+    ],
+    "descricao": "O estado anunciado ao leitor de tela está invertido.",
+    "cenario": "Com o nome preenchido, o VoiceOver diz que o botão está desativado; com o campo vazio, diz que está ativo.",
+    "pistas": [
+      "invertid",
+      "!can ?submit",
+      "accessibility ?state",
+      "ao contrario"
+    ]
+  }
+}
