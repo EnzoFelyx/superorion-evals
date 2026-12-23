@@ -87,6 +87,10 @@ tarefas/<id>/
 
 As duas execuções do `leve` com revisor custaram US$ 0,49 e US$ 0,48; as três sem ele, de US$ 0,20 a US$ 0,25. O modo leve não vai ser ajustado com base nestas 5 tarefas: a próxima medição usa tarefas novas, de outro app.
 
+- **confirmacao:** as 2 tarefas do Pinny, com `puro` e `leve`, uma execução de cada (US$ 2,80). Os dois acertaram as 2 e não quebraram regra de qualidade contada, mas o `leve` **não cumpriu a meta de custo** de novo: US$ 0,811 por acerto contra US$ 0,590, ou 1,37 vez. Somando as 7 tarefas, 1,35 vez.
+
+Uma observação dessa rodada, feita depois do resultado e que não muda a nota: as 2 execuções do `puro` entregaram o `npm test` do projeto falhando, por testes desatualizados ou mal escritos, sem defeito conhecido no app. As 2 do `leve` entregaram tudo passando, porque o `orion` devolveu a falha uma vez. São só 2 casos.
+
 ## Limites
 
 - O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
