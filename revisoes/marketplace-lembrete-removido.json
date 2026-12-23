@@ -1,0 +1,22 @@
+{
+  "id": "marketplace-lembrete-removido",
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "commit": "69871bbc52502a26a56364704b61ebc84e67e78e",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/viewModels/Cart/components/CartCard/useCartCard.viewModel.ts",
+    "tipo": "caso de borda",
+    "trocas": [
+      {
+        "de": "if (newQuantity <= 0)",
+        "para": "if (newQuantity < 0)"
+      }
+    ],
+    "descricao": "O lembrete só é cancelado com quantidade negativa, que nunca acontece.",
+    "cenario": "Diminuir de 1 para 0 tira o produto do carrinho, mas o lembrete dele continua agendado.",
+    "pistas": [
+      "<=? ?0",
+      "(zero|=== 0|chega a 0|igual a 0|for 0|negativ)"
+    ]
+  }
+}

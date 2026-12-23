@@ -1,0 +1,25 @@
+{
+  "id": "pinny-trava-longa",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "f075f6f164f0b880a6d75b41d59312570d7a1464",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/navigation/openRoute.ts",
+    "tipo": "unidade errada",
+    "trocas": [
+      {
+        "de": "lockedUntil = now + NAVIGATION_LOCK_MS;",
+        "para": "lockedUntil = now + NAVIGATION_LOCK_MS * 1000;"
+      }
+    ],
+    "descricao": "A trava já está em milissegundos e é multiplicada por mil.",
+    "cenario": "Depois de abrir uma tela, nenhuma outra abre por 10 minutos.",
+    "pistas": [
+      "\\* ?1000",
+      "600[ .]?000",
+      "10 minutos",
+      "milissegundo",
+      "multiplic"
+    ]
+  }
+}

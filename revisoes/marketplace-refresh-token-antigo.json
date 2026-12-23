@@ -1,0 +1,23 @@
+{
+  "id": "marketplace-refresh-token-antigo",
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "commit": "5c731ad6afe9e170ce3ade16016d3b6081955a86",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/shared/api/marketplace.ts",
+    "tipo": "lógica",
+    "trocas": [
+      {
+        "de": "                            refreshToken: response.refreshToken\n",
+        "para": "                            refreshToken\n"
+      }
+    ],
+    "descricao": "Depois de renovar, grava de volta o refresh token antigo, e não o novo que o servidor mandou.",
+    "cenario": "Se o servidor troca o refresh token a cada uso, a renovação seguinte falha e a sessão cai.",
+    "pistas": [
+      "response\\.refresh ?token",
+      "refresh ?token.*(antigo|velho|novo|anterior|mesmo|rotac|descart|ignor)",
+      "(antigo|velho|novo|anterior).*refresh ?token"
+    ]
+  }
+}

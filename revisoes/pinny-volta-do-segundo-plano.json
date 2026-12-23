@@ -1,0 +1,22 @@
+{
+  "id": "pinny-volta-do-segundo-plano",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "58a9218840b62ded17e3b39b40a80b191ee73d6f",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/hooks/usePeriodicRefresh.ts",
+    "tipo": "lógica",
+    "trocas": [
+      {
+        "de": "        refresh();\n        start();\n",
+        "para": "        start();\n"
+      }
+    ],
+    "descricao": "Ao voltar do segundo plano, só o timer recomeça: nada é atualizado na hora.",
+    "cenario": "O prazo vence com o app em segundo plano; ao voltar, o cartão continua \"Em breve\" por até um minuto.",
+    "pistas": [
+      "(volt|retorn|foreground|active|primeiro plano|segundo plano|background).*refresh",
+      "refresh.*(volt|retorn|foreground|active|primeiro plano|segundo plano|background)"
+    ]
+  }
+}

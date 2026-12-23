@@ -8,7 +8,8 @@ from pathlib import Path
 from superorion_evals.grading import grade_run, run_hidden_tests
 from superorion_evals.quality import quality_report
 from superorion_evals.report import build_report
-from superorion_evals.runner import VARIANTS, run_dirs, run_missing, spent
+from superorion_evals.review_cli import add_review_commands, run_review_command
+from superorion_evals.runner import VARIANTS, execute_with_orion, run_dirs, run_missing, spent
 from superorion_evals.search import measure_search
 from superorion_evals.tasks import Task, load_tasks
 from superorion_evals.workspace import Workspace, ensure_clone
@@ -43,7 +44,7 @@ def validate(tasks: list[Task]) -> int:
 def run(tasks: list[Task], name: str, ceiling_usd: float, variants: tuple[str, ...]) -> int:
     for task in tasks:
         ensure_clone(task)
-    left = run_missing(tasks, RAW / name, ceiling_usd, variants=variants)
+    left = run_missing(tasks, RAW / name, ceiling_usd, execute_with_orion, variants)
     print(f"Gasto até aqui: US$ {spent(RAW / name):.2f}, com teto de US$ {ceiling_usd:.2f}.")
     for task_id, variant in left:
         print(f"Não rodou, para não passar do teto: {task_id} ({variant})")
@@ -101,7 +102,10 @@ def main() -> int:
     quality_parser.add_argument("nome")
     search_parser = commands.add_parser("busca", help="mede a busca de aprendizados (não gasta tokens)")
     search_parser.add_argument("perguntas", type=Path, help="JSON com as perguntas e as notas certas")
+    add_review_commands(commands)
     args = parser.parse_args()
+    if args.command == "revisoes":
+        return run_review_command(ROOT, args)
     if args.command == "busca":
         return search(args.perguntas)
     if args.command == "qualidade":

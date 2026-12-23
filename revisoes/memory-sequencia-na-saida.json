@@ -1,0 +1,22 @@
+{
+  "id": "memory-sequencia-na-saida",
+  "repositorio": "https://github.com/EnzoFelyx/memory-game-app.git",
+  "commit": "5096d51316a112c770c61cac78597b641ed9825c",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/screens/game/useGame.viewModel.ts",
+    "tipo": "efeito sem limpeza",
+    "trocas": [
+      {
+        "de": "      // sem isto a contagem abandonada iniciaria a partida seguinte antes da hora\n      sequenceRef.current?.cancel();\n",
+        "para": ""
+      }
+    ],
+    "descricao": "Ao sair da tela, a sequência pendente não é cancelada.",
+    "cenario": "A pessoa sai durante a contagem e abre outra partida: os passos da anterior rodam e começam o jogo antes da hora.",
+    "pistas": [
+      "(cleanup|limpeza|desmont|unmount|sair da tela|ao sair).*(cancel|sequen|timer)",
+      "(cancel|sequen|timer).*(cleanup|limpeza|desmont|unmount|sair da tela|ao sair)"
+    ]
+  }
+}

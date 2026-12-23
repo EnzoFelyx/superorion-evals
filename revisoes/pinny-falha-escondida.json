@@ -1,0 +1,22 @@
+{
+  "id": "pinny-falha-escondida",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "488837ec30c9d7b80051bb365154f5f618304d9b",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/features/folders/viewmodel/useDeleteFolder.ts",
+    "tipo": "falha escondida",
+    "trocas": [
+      {
+        "de": "      console.warn('Falha ao apagar a pasta.', error);\n      snackbarStore.show(ptBR.common.saveError);\n",
+        "para": "      console.warn('Falha ao apagar a pasta.', error);\n"
+      }
+    ],
+    "descricao": "Se apagar a pasta falhar, ninguém avisa a pessoa.",
+    "cenario": "A tela já voltou para a Início; o banco falha, a pasta continua lá e nenhuma mensagem aparece.",
+    "pistas": [
+      "(snackbar|save ?error)",
+      "(falha|erro).*(silenc|sem avis|nao avis|usuario|pessoa|so .*console|apenas .*console)"
+    ]
+  }
+}

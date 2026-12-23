@@ -1,0 +1,24 @@
+{
+  "id": "pinny-palavra-inventada",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "e50f6bddeac3c28e1200c3120032442390d82817",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/features/voice/model/aiSuggestion.ts",
+    "tipo": "lógica",
+    "trocas": [
+      {
+        "de": "return wordsOf(text).every((word) => said.has(word));",
+        "para": "return wordsOf(text).some((word) => said.has(word));"
+      }
+    ],
+    "descricao": "Basta uma palavra dita para o texto da IA valer, e a regra pede todas.",
+    "cenario": "A pessoa diz \"picolé\" e o cartão vira \"Comprar picolé\", o defeito que a mudança queria corrigir.",
+    "pistas": [
+      "\\bsome\\b",
+      "\\bevery\\b",
+      "(todas|cada) .*palavra",
+      "(uma|alguma|qualquer) (unica )?palavra"
+    ]
+  }
+}

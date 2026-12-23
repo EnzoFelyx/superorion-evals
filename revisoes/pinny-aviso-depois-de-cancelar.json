@@ -1,0 +1,21 @@
+{
+  "id": "pinny-aviso-depois-de-cancelar",
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "commit": "85045e94dbf508625adc230982418dba07f990a1",
+  "app": "mobile/Pinny",
+  "defeito": {
+    "arquivo": "mobile/Pinny/src/db/changes.ts",
+    "tipo": "efeito sem limpeza",
+    "trocas": [
+      {
+        "de": "  return () => {\n    if (timer !== null) clearTimeout(timer);\n    subscription.remove();\n  };",
+        "para": "  return () => {\n    subscription.remove();\n  };"
+      }
+    ],
+    "descricao": "Cancelar a assinatura não cancela o aviso que já estava agendado.",
+    "cenario": "A tela fecha até 50 ms depois de uma mudança no banco e o ouvinte ainda roda, com a tela desmontada.",
+    "pistas": [
+      "(clear ?timeout|timer|timeout|temporizador|agendad)"
+    ]
+  }
+}

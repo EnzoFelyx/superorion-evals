@@ -1,0 +1,23 @@
+{
+  "id": "marketplace-renovacao-unica",
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "commit": "91529b3f8674c8f071b62a49991a2bb42bc5b640",
+  "app": ".",
+  "defeito": {
+    "arquivo": "src/shared/api/marketplace.ts",
+    "tipo": "assíncrono",
+    "trocas": [
+      {
+        "de": "this.refreshInProgress ??= this.refreshTokens().finally(() => {\n            this.refreshInProgress = null\n        })",
+        "para": "this.refreshInProgress ??= this.refreshTokens()"
+      }
+    ],
+    "descricao": "A renovação em andamento nunca volta a ser nula.",
+    "cenario": "O token expira pela segunda vez: a promessa antiga, já resolvida, é reaproveitada, o token não é renovado e as requisições falham até reabrir o app.",
+    "pistas": [
+      "refresh ?in ?progress",
+      "(promessa|promise).*(antiga|resolvida|reus|reaprov|reutiliz|limp|null|nula)",
+      "segunda (vez|expira|renova)"
+    ]
+  }
+}
