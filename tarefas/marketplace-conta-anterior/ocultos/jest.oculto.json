@@ -1,0 +1,10 @@
+{
+  "preset": "jest-expo",
+  "rootDir": "..",
+  "testMatch": [
+    "<rootDir>/src/*.oculto.test.tsx"
+  ],
+  "setupFiles": [
+    "react-native-gesture-handler/jestSetup"
+  ]
+}

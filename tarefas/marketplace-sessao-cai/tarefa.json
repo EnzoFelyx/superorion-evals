@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-sessao-cai",
+  "title": "Manter a sessão quando o token vence",
+  "prompt": "Depois de algum tempo de uso, telas que carregam mais de uma coisa ao mesmo tempo mostram erro, e um pouco mais tarde o app volta sozinho para o login, mesmo com a API aceitando renovar a sessão. O token de acesso vence várias vezes durante o uso: o app deve renovar sozinho, sem a pessoa perceber, quantas vezes for preciso, inclusive depois de fechar e abrir o app. A sessão só termina quando a API recusa a renovação. A API troca o refresh token a cada renovação, e o antigo deixa de valer.",
+  "repo": "../../repos/marketplace-app",
+  "base": "e9a5329d80eee4122a79afea7759b38f71584564",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

@@ -79,5 +79,5 @@ class Workspace:
         return run("git", "diff", "--binary", *commits, "--", ".", ":!*.test.*", ":!docs", cwd=self.task.repo)
 
     def _install(self) -> None:
-        for command in self.task.setup:
+        for command in (*self.task.setup, *self.task.grader_setup):
             run("sh", "-c", command, cwd=self.dir)

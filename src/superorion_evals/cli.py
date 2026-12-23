@@ -8,6 +8,7 @@ from pathlib import Path
 from superorion_evals.grading import grade_run, run_hidden_tests
 from superorion_evals.report import build_report
 from superorion_evals.runner import run_dirs, run_missing, spent
+from superorion_evals.search import measure_search
 from superorion_evals.tasks import Task, load_tasks
 from superorion_evals.workspace import Workspace, ensure_clone
 
@@ -64,8 +65,17 @@ def grade(tasks: list[Task], name: str) -> int:
     return 0
 
 
+def search(questions: Path) -> int:
+    report = measure_search(questions, RAW / "busca")
+    (RESULTS / "busca").mkdir(parents=True, exist_ok=True)
+    (RESULTS / "busca" / "relatorio.md").write_text(report)
+    print(report)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(prog="evals", description=__doc__)
+    parser.add_argument("--tarefa", action="append", metavar="ID", help="só esta tarefa (pode repetir)")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("validar", help="confere que os testes ocultos são justos (não gasta tokens)")
     run_parser = commands.add_parser("rodar", help="roda o que falta com o orion avaliar (GASTA TOKENS)")
@@ -73,9 +83,13 @@ def main() -> int:
     run_parser.add_argument("--teto", type=float, required=True, help="gasto máximo da rodada, em dólares")
     grade_parser = commands.add_parser("medir", help="dá a nota de cada execução e monta o relatório")
     grade_parser.add_argument("nome")
+    search_parser = commands.add_parser("busca", help="mede a busca de aprendizados (não gasta tokens)")
+    search_parser.add_argument("perguntas", type=Path, help="JSON com as perguntas e as notas certas")
     args = parser.parse_args()
+    if args.command == "busca":
+        return search(args.perguntas)
 
-    tasks = load_tasks(ROOT)
+    tasks = load_tasks(ROOT, args.tarefa)
     if args.command == "validar":
         return validate(tasks)
     if args.command == "rodar":

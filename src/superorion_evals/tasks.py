@@ -17,6 +17,8 @@ class Task:
     solution: str
     """Commit que resolveu a tarefa de verdade: prova que os testes ocultos são justos."""
     setup: tuple[str, ...]
+    grader_setup: tuple[str, ...]
+    """O que os testes ocultos precisam e o projeto ainda não tinha. Só o medidor instala; o agente não vê."""
     hidden_dir: str
     """Pasta do projeto onde os testes ocultos entram na hora de medir."""
     command: str
@@ -46,11 +48,18 @@ def load_task(folder: Path) -> Task:
         base=prompt["base"],
         solution=grading["solucao"],
         setup=tuple(prompt["setup"]),
+        grader_setup=tuple(grading.get("preparoDoMedidor", [])),
         hidden_dir=grading["destinoDosOcultos"],
         command=grading["comando"],
         scope=tuple(grading["escopo"]),
     )
 
 
-def load_tasks(root: Path) -> list[Task]:
-    return [load_task(file.parent) for file in sorted((root / "tarefas").glob("*/tarefa.json"))]
+def load_tasks(root: Path, only: list[str] | None = None) -> list[Task]:
+    tasks = [load_task(file.parent) for file in sorted((root / "tarefas").glob("*/tarefa.json"))]
+    if only is None:
+        return tasks
+    unknown = set(only) - {task.id for task in tasks}
+    if unknown:
+        raise ValueError(f"tarefa desconhecida: {', '.join(sorted(unknown))}")
+    return [task for task in tasks if task.id in only]
