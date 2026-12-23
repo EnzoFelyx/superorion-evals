@@ -1,0 +1,74 @@
+[
+  {
+    "run": "leve-2026-12-23T22-58-10-824Z-b61e8d14",
+    "task": "pinny-prazo-parado",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 6,
+    "hidden_failed": 0,
+    "checks": {
+      "lint (mobile/Pinny)": true,
+      "typecheck (mobile/Pinny)": true
+    },
+    "cost_usd": 0.6815756000000001,
+    "duration_s": 128.409,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-23T22-55-40-138Z-ab69bd6e",
+    "task": "pinny-prazo-parado",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 6,
+    "hidden_failed": 0,
+    "checks": {
+      "lint (mobile/Pinny)": true,
+      "typecheck (mobile/Pinny)": true
+    },
+    "cost_usd": 0.7098523999999999,
+    "duration_s": 112.325,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-23T23-00-39-703Z-cc238846",
+    "task": "pinny-titulo-inventado",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "lint (mobile/Pinny)": true,
+      "typecheck (mobile/Pinny)": true
+    },
+    "cost_usd": 0.9396663000000001,
+    "duration_s": 107.122,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-23T23-02-48-098Z-7a17308d",
+    "task": "pinny-titulo-inventado",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "lint (mobile/Pinny)": true,
+      "typecheck (mobile/Pinny)": true
+    },
+    "cost_usd": 0.4706649,
+    "duration_s": 36.217,
+    "out_of_scope": [],
+    "web_uses": 0
+  }
+]
