@@ -7,18 +7,18 @@ from pathlib import Path
 
 from superorion_evals.tasks import Task
 
-VARIANTS = ("puro", "completo", "sem-revisor")
+VARIANTS = ("puro", "completo", "sem-revisor", "leve")
 RUN_LIMIT_USD = 3.0
 
 Execute = Callable[[Task, str, Path], None]
 
 
-def plan(tasks: list[Task]) -> list[tuple[Task, str]]:
+def plan(tasks: list[Task], variants: tuple[str, ...] = VARIANTS) -> list[tuple[Task, str]]:
     """Cada tarefa começa por uma variante diferente, para nenhuma ser sempre a primeira."""
     order = []
     for index, task in enumerate(tasks):
-        turn = index % len(VARIANTS)
-        order += [(task, variant) for variant in VARIANTS[turn:] + VARIANTS[:turn]]
+        turn = index % len(variants)
+        order += [(task, variant) for variant in variants[turn:] + variants[:turn]]
     return order
 
 
@@ -43,12 +43,16 @@ def execute_with_orion(task: Task, variant: str, output: Path) -> None:
 
 
 def run_missing(
-    tasks: list[Task], output: Path, ceiling_usd: float, execute: Execute = execute_with_orion
+    tasks: list[Task],
+    output: Path,
+    ceiling_usd: float,
+    execute: Execute = execute_with_orion,
+    variants: tuple[str, ...] = VARIANTS,
 ) -> list[tuple[str, str]]:
     """Para antes de uma execução que poderia estourar o teto e devolve as que ficaram sem rodar."""
     pending = [
         (task, variant)
-        for task, variant in plan(tasks)
+        for task, variant in plan(tasks, variants)
         if not list((output / task.id).glob(f"{variant}-20*"))
     ]
     while pending:

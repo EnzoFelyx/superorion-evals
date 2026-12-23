@@ -6,8 +6,9 @@ import sys
 from pathlib import Path
 
 from superorion_evals.grading import grade_run, run_hidden_tests
+from superorion_evals.quality import quality_report
 from superorion_evals.report import build_report
-from superorion_evals.runner import run_dirs, run_missing, spent
+from superorion_evals.runner import VARIANTS, run_dirs, run_missing, spent
 from superorion_evals.search import measure_search
 from superorion_evals.tasks import Task, load_tasks
 from superorion_evals.workspace import Workspace, ensure_clone
@@ -39,10 +40,10 @@ def validate(tasks: list[Task]) -> int:
     return 1 if broken else 0
 
 
-def run(tasks: list[Task], name: str, ceiling_usd: float) -> int:
+def run(tasks: list[Task], name: str, ceiling_usd: float, variants: tuple[str, ...]) -> int:
     for task in tasks:
         ensure_clone(task)
-    left = run_missing(tasks, RAW / name, ceiling_usd)
+    left = run_missing(tasks, RAW / name, ceiling_usd, variants=variants)
     print(f"Gasto até aqui: US$ {spent(RAW / name):.2f}, com teto de US$ {ceiling_usd:.2f}.")
     for task_id, variant in left:
         print(f"Não rodou, para não passar do teto: {task_id} ({variant})")
@@ -65,6 +66,18 @@ def grade(tasks: list[Task], name: str) -> int:
     return 0
 
 
+def quality(name: str) -> int:
+    folders = run_dirs(RAW / name)
+    if not folders:
+        print(f"Nenhuma execução em {RAW / name}", file=sys.stderr)
+        return 1
+    report = quality_report(folders)
+    (RESULTS / name).mkdir(parents=True, exist_ok=True)
+    (RESULTS / name / "qualidade.md").write_text(report)
+    print(report)
+    return 0
+
+
 def search(questions: Path) -> int:
     report = measure_search(questions, RAW / "busca")
     (RESULTS / "busca").mkdir(parents=True, exist_ok=True)
@@ -81,17 +94,22 @@ def main() -> int:
     run_parser = commands.add_parser("rodar", help="roda o que falta com o orion avaliar (GASTA TOKENS)")
     run_parser.add_argument("nome", help="nome da rodada, por exemplo piloto")
     run_parser.add_argument("--teto", type=float, required=True, help="gasto máximo da rodada, em dólares")
+    run_parser.add_argument("--variante", action="append", choices=VARIANTS, help="só esta (pode repetir)")
     grade_parser = commands.add_parser("medir", help="dá a nota de cada execução e monta o relatório")
     grade_parser.add_argument("nome")
+    quality_parser = commands.add_parser("qualidade", help="conta regras quebradas (não gasta tokens)")
+    quality_parser.add_argument("nome")
     search_parser = commands.add_parser("busca", help="mede a busca de aprendizados (não gasta tokens)")
     search_parser.add_argument("perguntas", type=Path, help="JSON com as perguntas e as notas certas")
     args = parser.parse_args()
     if args.command == "busca":
         return search(args.perguntas)
+    if args.command == "qualidade":
+        return quality(args.nome)
 
     tasks = load_tasks(ROOT, args.tarefa)
     if args.command == "validar":
         return validate(tasks)
     if args.command == "rodar":
-        return run(tasks, args.nome, args.teto)
+        return run(tasks, args.nome, args.teto, tuple(args.variante or VARIANTS))
     return grade(tasks, args.nome)
