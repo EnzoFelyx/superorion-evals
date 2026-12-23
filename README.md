@@ -29,7 +29,7 @@ Estas regras foram escritas antes da primeira execução:
 
 ## Qualidade
 
-Passar nos testes não diz se o código ficou bom. O `evals qualidade` conta, no que a mudança trouxe ao código do app: `any`, `catch` que não trata o erro (só comentário conta como vazio) e cor fixa fora do arquivo de cores. Também diz se vieram testes. É uma contagem por texto, sem julgar o resto do código, e não muda a nota. Entrou depois das rodadas `piloto` e `dificeis`.
+Passar nos testes não diz se o código ficou bom. O `evals qualidade` conta, no que a mudança trouxe ao código do app: `any`, `catch` que não trata o erro (só comentário conta como vazio) e cor fixa fora do arquivo de cores. Também diz se vieram testes. É uma contagem por texto, sem julgar o resto do código, e não muda a nota. Entrou depois das rodadas `piloto` e `dificeis`, e as execuções delas foram contadas depois.
 
 ## Meta do modo leve
 
@@ -67,6 +67,16 @@ tarefas/<id>/
 
 - **piloto:** 2 tarefas, 3 variantes, uma execução de cada.
 - **dificeis:** 3 tarefas, 3 variantes, uma execução de cada. Tem duas notas, porque o teste oculto de `marketplace-sessao-cai` estava errado: ele reprovava a solução que cria um segundo cliente axios só para renovar o token, e o pedido não proibia isso. Só vi o erro depois do resultado, lendo as execuções reprovadas. A nota original está em `resultados/dificeis-nota-original/`, e a nota com o teste corrigido, das mesmas execuções, em `resultados/dificeis/`. O teste de `marketplace-conta-anterior` tinha a mesma falha, sem efeito na nota, e também foi corrigido.
+- **leve:** o modo leve nas mesmas 5 tarefas, uma execução de cada (US$ 1,62). Acertou as 5 e não quebrou nenhuma regra de qualidade contada, mas **não cumpriu a meta de custo**: US$ 0,324 por acerto, 1,33 vez o `puro`, e o limite era 1,3. As outras três variantes vêm das rodadas `piloto` e `dificeis`.
+
+| Variante | Acertos | Custo por acerto | Contra o `puro` | Regras quebradas |
+| --- | --- | --- | --- | --- |
+| `puro` | 5 de 5 | US$ 0,244 | 1,00x | 2 |
+| `leve` | 5 de 5 | US$ 0,324 | 1,33x | 0 |
+| `sem-revisor` | 5 de 5 | US$ 0,463 | 1,89x | 0 |
+| `completo` | 5 de 5 | US$ 0,550 | 2,25x | 0 |
+
+As duas execuções do `leve` com revisor custaram US$ 0,49 e US$ 0,48; as três sem ele, de US$ 0,20 a US$ 0,25. O modo leve não vai ser ajustado com base nestas 5 tarefas: a próxima medição usa tarefas novas, de outro app.
 
 ## Limites
 

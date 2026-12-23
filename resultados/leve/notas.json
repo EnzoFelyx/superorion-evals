@@ -1,0 +1,82 @@
+[
+  {
+    "run": "leve-2026-12-23T22-33-18-002Z-ea63d02f",
+    "task": "marketplace-conta-anterior",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 4,
+    "hidden_failed": 0,
+    "checks": {},
+    "cost_usd": 0.48900749999999993,
+    "duration_s": 129.519,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-23T22-35-37-560Z-50aecddf",
+    "task": "marketplace-filtro-vazio",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.1973381,
+    "duration_s": 35.284,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-23T22-36-30-032Z-409d2d0e",
+    "task": "marketplace-lembrete-atrasado",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 4,
+    "hidden_failed": 0,
+    "checks": {},
+    "cost_usd": 0.1985905,
+    "duration_s": 35.011,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-23T22-37-13-886Z-e069d12a",
+    "task": "marketplace-sessao-cai",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 6,
+    "hidden_failed": 0,
+    "checks": {},
+    "cost_usd": 0.48127100000000006,
+    "duration_s": 164.096,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-23T22-40-03-604Z-e39ff2f4",
+    "task": "memory-contagem-abandonada",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.2528319,
+    "duration_s": 50.657,
+    "out_of_scope": [],
+    "web_uses": 0
+  }
+]
