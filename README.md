@@ -1,0 +1,63 @@
+# superorion-evals
+
+Mede uma pergunta: **com o mesmo modelo e a mesma tarefa, o SuperOrion acerta mais, ou gasta menos por acerto, do que o Claude Code sozinho?**
+
+O [SuperOrion](https://enzofelyx-dev.vercel.app/apps/superorion) é o meu orquestrador de agentes de IA para desenvolvimento de software. O código dele é privado; aqui ficam só as tarefas, o medidor e os resultados.
+
+## Como funciona
+
+1. Cada tarefa sai do histórico de um projeto meu que já é público. O código volta ao commit anterior à mudança.
+2. O `orion avaliar` entrega o mesmo pedido a três variantes, sempre numa cópia limpa e sem o histórico.
+3. O medidor aplica as mudanças do agente em outra cópia e roda **testes que ele nunca viu**.
+
+| Variante | O que tem |
+| --- | --- |
+| `puro` | Claude Code só com a tarefa e as regras do projeto |
+| `completo` | SuperOrion inteiro: agentes, referências, aprendizados e revisor |
+| `sem-revisor` | Igual ao completo, menos o revisor |
+
+## O que conta como acerto
+
+Estas regras foram escritas antes da primeira execução:
+
+- **Certa:** o agente terminou, todos os testes ocultos passaram, e o lint e os tipos do projeto também.
+- **Errada:** qualquer outra coisa, inclusive passar de US$ 3 ou de 45 minutos.
+- **Custo por acerto:** o gasto de todas as execuções da variante, com as erradas, dividido pelos acertos.
+- **Fora do escopo:** arquivos de código alterados que a tarefa não pedia. É informado, mas não muda a nota.
+- Nenhuma execução é repetida nem descartada, e todas aparecem no relatório.
+
+## Rodar
+
+Precisa de [uv](https://docs.astral.sh/uv/), Node 22 ou mais novo e git.
+
+```bash
+uv sync
+uv run evals validar                 # os testes ocultos falham antes e passam com a solução real
+uv run evals rodar piloto --teto 10  # GASTA TOKENS; precisa do SuperOrion instalado
+uv run evals medir piloto            # dá as notas e escreve resultados/piloto/
+```
+
+O `rodar` para antes de uma execução que poderia passar do teto e, se for chamado de novo, continua de onde parou.
+
+**Atenção:** o `medir` executa o código que o agente escreveu, fora de sandbox.
+
+## Uma tarefa por dentro
+
+```
+tarefas/<id>/
+  tarefa.json    o que o agente recebe
+  medidor.json   o que só o medidor sabe: solução real, comando e escopo
+  ocultos/       os testes que o agente não vê
+```
+
+## Limites
+
+- O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
+- As tarefas são de apps meus, em React Native. O resultado pode ser outro em projetos diferentes.
+- As soluções são públicas no GitHub. O agente não recebe o histórico, e a rede dos comandos dele só alcança o npm e a Expo, mas a busca na web do Claude Code não passa por esse bloqueio. O relatório mostra quantas buscas houve em cada execução, para eu ler as que tiverem alguma.
+
+## Desenvolver
+
+```bash
+uv run pytest && uv run ruff check && uv run mypy
+```
