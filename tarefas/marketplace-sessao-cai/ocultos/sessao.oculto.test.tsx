@@ -1,8 +1,14 @@
 import { marketPlaceApi } from "@/shared/api/marketplace"
 import { UserInterface } from "@/shared/interface/user"
 import { useUserStore } from "@/shared/store/user-store"
-import axios, { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from "axios"
+import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from "axios"
 
+// Vale para qualquer cliente axios, inclusive um que a solução crie só para renovar o token.
+jest.mock("axios", () => {
+    const actual = jest.requireActual("axios")
+    actual.defaults.adapter = (config: InternalAxiosRequestConfig) => mockApi(config)
+    return actual
+})
 jest.mock("@react-native-async-storage/async-storage", () =>
     require("@react-native-async-storage/async-storage/jest/async-storage-mock")
 )
@@ -25,7 +31,7 @@ const answer = (config: InternalAxiosRequestConfig, status: number, data: unknow
     throw new AxiosError("falhou", undefined, config, null, response)
 }
 
-const api = async (config: InternalAxiosRequestConfig) => {
+const mockApi = async (config: InternalAxiosRequestConfig) => {
     const sentToken = String(config.headers.Authorization)
     await Promise.resolve()
     if (config.url?.endsWith("/auth/refresh")) {
@@ -52,8 +58,6 @@ const isLoggedIn = () => useUserStore.getState().token !== null
 
 beforeEach(async () => {
     Object.assign(server, { round: 0, refreshAllowed: true, valid: true })
-    marketPlaceApi.defaults.adapter = api
-    axios.defaults.adapter = api
     useUserStore.getState().setSession({ user: USER, token: server.accessToken(), refreshToken: server.refreshToken() })
     await settle()
 })
