@@ -1,0 +1,31 @@
+[project]
+name = "superorion-evals"
+version = "0.1.0"
+description = "Mede se o SuperOrion acerta mais, ou gasta menos por acerto, do que o Claude Code sozinho."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+evals = "superorion_evals.cli:main"
+
+[dependency-groups]
+dev = ["mypy>=1.18", "pytest>=8.4", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

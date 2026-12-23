@@ -1,0 +1,11 @@
+{
+  "id": "memory-contagem-abandonada",
+  "title": "Cancelar o começo da partida ao sair da tela",
+  "prompt": "Quem sai da tela do jogo durante o começo da partida (contagem e cartas viradas) e abre outra vê a nova começar antes da hora: os passos agendados da partida abandonada continuam rodando. Corrija para que sair da tela cancele tudo que ficou agendado. O ritmo do começo normal não pode mudar.",
+  "repo": "../../repos/memory-game-app",
+  "base": "c7b5fc9033757069c36e76f977d01a4af5d218ea",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "memory-game-app"
+}

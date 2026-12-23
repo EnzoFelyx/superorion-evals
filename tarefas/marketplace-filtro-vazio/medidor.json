@@ -1,0 +1,11 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "solucao": "e931be5a2c39678afa63eb46c67fbaf6d85ad32a",
+  "destinoDosOcultos": "src",
+  "comando": "npx jest --watchman=false oculto",
+  "escopo": [
+    "src/viewModels/Home/**",
+    "src/shared/store/use-filter-store.ts",
+    "src/shared/utils/**"
+  ]
+}

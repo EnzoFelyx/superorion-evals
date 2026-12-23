@@ -1,0 +1,11 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/memory-game-app.git",
+  "solucao": "5096d51316a112c770c61cac78597b641ed9825c",
+  "destinoDosOcultos": "src",
+  "comando": "npx jest --watchman=false oculto",
+  "escopo": [
+    "src/screens/game/**",
+    "src/shared/utils/sequence.ts",
+    "src/shared/stores/game.store.ts"
+  ]
+}

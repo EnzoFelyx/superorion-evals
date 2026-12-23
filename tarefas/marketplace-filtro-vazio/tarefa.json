@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-filtro-vazio",
+  "title": "Tratar preço vazio no filtro como sem limite",
+  "prompt": "No filtro do catálogo, apagar o preço mínimo ou o máximo depois de digitar um valor envia um limite de R$ 0 para a API, e o catálogo fica vazio. Campo vazio, ou com um texto que não é número, deve valer como sem limite. Aceite vírgula nos centavos (49,90). Preços válidos continuam filtrando como antes.",
+  "repo": "../../repos/marketplace-app",
+  "base": "8be941c1b1a7d92a3998f8eee7db05b54bda0b08",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

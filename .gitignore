@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.*_cache/
+# Clones dos projetos avaliados e cópias preparadas
+repos/
+.copias/
+# Execuções brutas: patch e rastro ficam só no computador de quem rodou
+brutos/
