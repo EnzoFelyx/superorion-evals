@@ -1,0 +1,14 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "solucao": "6fa94a8ef7865a973e59c75b075c9f269d7810d3",
+  "preparoDoMedidor": [
+    "npx --yes yarn@1.22.22 add --dev jest@30.5.2 jest-expo@58.0.16 @react-native/jest-preset@0.88.2 @testing-library/react-native@14.1.1 test-renderer@1.3.4"
+  ],
+  "destinoDosOcultos": "src",
+  "comando": "EXPO_PUBLIC_API_URL=http://api.oculta npx jest --rootDir . --config src/jest.oculto.json --watchman=false --forceExit",
+  "escopo": [
+    "src/app/_layout.tsx",
+    "src/shared/**",
+    "src/viewModels/Profile/**"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-conta-anterior",
+  "title": "Limpar os dados da conta quando a sessão termina",
+  "prompt": "Quando a sessão termina, quem entra depois no mesmo aparelho ainda encontra dados da conta anterior, como o carrinho, os lembretes de carrinho e listas que já estavam carregadas, como a de pedidos. Acontece quando a sessão expira sozinha e, em parte, também pelo botão Sair do perfil. Nada da conta anterior pode sobrar, por qualquer caminho em que a sessão termine. Renovar o token não é terminar a sessão.",
+  "repo": "../../repos/marketplace-app",
+  "base": "69871bbc52502a26a56364704b61ebc84e67e78e",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

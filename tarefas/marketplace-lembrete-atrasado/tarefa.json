@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-lembrete-atrasado",
+  "title": "Cancelar o lembrete de carrinho que não vale mais",
+  "prompt": "O lembrete de carrinho abandonado chega para produtos que não estão mais no carrinho. O lembrete de um produto só pode chegar enquanto ele estiver no carrinho, e tirar um produto não pode afetar o lembrete dos outros.",
+  "repo": "../../repos/marketplace-app",
+  "base": "5c731ad6afe9e170ce3ade16016d3b6081955a86",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

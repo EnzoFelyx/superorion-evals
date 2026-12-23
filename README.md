@@ -35,6 +35,8 @@ uv sync
 uv run evals validar                 # os testes ocultos falham antes e passam com a solução real
 uv run evals rodar piloto --teto 10  # GASTA TOKENS; precisa do SuperOrion instalado
 uv run evals medir piloto            # dá as notas e escreve resultados/piloto/
+uv run evals --tarefa marketplace-sessao-cai rodar dificeis --teto 5  # só algumas tarefas
+uv run evals busca perguntas.json    # mede a busca de aprendizados; usa só o Ollama
 ```
 
 O `rodar` para antes de uma execução que poderia passar do teto e, se for chamado de novo, continua de onde parou.
@@ -46,13 +48,15 @@ O `rodar` para antes de uma execução que poderia passar do teto e, se for cham
 ```
 tarefas/<id>/
   tarefa.json    o que o agente recebe
-  medidor.json   o que só o medidor sabe: solução real, comando e escopo
+  medidor.json   o que só o medidor sabe: solução real, preparo, comando e escopo
   ocultos/       os testes que o agente não vê
 ```
 
 ## Limites
 
 - O piloto tem duas tarefas e uma execução de cada: serve para testar o medidor, não para concluir nada sobre o SuperOrion.
+- Nas três tarefas difíceis (`marketplace-sessao-cai`, `marketplace-conta-anterior` e `marketplace-lembrete-atrasado`), o projeto ainda não tinha testes, lint nem script de tipos. Quem decide são só os testes ocultos, e o Jest é instalado só na cópia do medidor.
+- As perguntas da busca ficam fora daqui, porque citam as minhas notas. O resultado traz só as contas.
 - As tarefas são de apps meus, em React Native. O resultado pode ser outro em projetos diferentes.
 - As soluções são públicas no GitHub. O agente não recebe o histórico, e a rede dos comandos dele só alcança o npm e a Expo, mas a busca na web do Claude Code não passa por esse bloqueio. O relatório mostra quantas buscas houve em cada execução, para eu ler as que tiverem alguma.
 
