@@ -116,6 +116,13 @@ def count_web_uses(trace: str) -> int | None:
     return sum(name in WEB_TOOLS for name in names)
 
 
+def required_checks(checks: list[dict[str, Any]]) -> dict[str, bool]:
+    """Num monorepo, o orion escreve a pasta junto do nome: `lint (mobile/Pinny)`."""
+    return {
+        check["script"]: check["ok"] for check in checks if check["script"].split(" ")[0] in REQUIRED_CHECKS
+    }
+
+
 def grade_run(run_dir: Path, workspace: Workspace) -> Grade:
     """`run_dir` é uma pasta gravada pelo `orion avaliar`, com `resultado.json` e `mudancas.patch`."""
     result = json.loads((run_dir / "resultado.json").read_text())
@@ -127,9 +134,7 @@ def grade_run(run_dir: Path, workspace: Workspace) -> Grade:
     hidden = run_hidden_tests(workspace)
     workspace.reset()
 
-    checks = {
-        check["script"]: check["ok"] for check in result["checks"] if check["script"] in REQUIRED_CHECKS
-    }
+    checks = required_checks(result["checks"])
     return Grade(
         run=run_dir.name,
         task=result["task"],

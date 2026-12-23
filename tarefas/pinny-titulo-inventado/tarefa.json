@@ -1,0 +1,11 @@
+{
+  "id": "pinny-titulo-inventado",
+  "title": "Cartão por voz só com as palavras ditas",
+  "prompt": "No cartão criado por voz, a IA do iPhone às vezes acrescenta palavras que eu não disse: falei só \"picolé\" e o título saiu \"Comprar picolé\". O título e a descrição só podem usar palavras que foram ditas. Se o título da IA tiver palavra inventada, vale o título que as regras do app montam com a frase, e o resto que a IA entendeu continua valendo; se for a descrição, ela fica vazia. Diferença de acento, de maiúscula ou de palavra de até 2 letras não conta como invenção.",
+  "repo": "../../repos/pinny",
+  "base": "c48849a9bb6bcfaf7c346793c24c76ff14fbb574",
+  "setup": [
+    "npm --prefix mobile/Pinny ci --no-audit --no-fund"
+  ],
+  "note": "Pinny"
+}

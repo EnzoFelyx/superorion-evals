@@ -1,0 +1,11 @@
+{
+  "id": "pinny-prazo-parado",
+  "title": "Prazo do cartão acompanhar o relógio",
+  "prompt": "Com o quadro ou o cartão aberto, o estado do prazo fica parado: um cartão que acabou de vencer continua \"Em breve\" até eu sair da tela e voltar. No quadro e na tela do cartão, o estado deve acompanhar o relógio sozinho, com no máximo 1 minuto de atraso, e atualizar assim que o app volta do segundo plano. No quadro, colunas em que nada mudou não podem ser redesenhadas. Aproveite e corrija o prazo do cartão no quadro: quando é de outro ano, falta o ano (\"20 mai\" deve ser \"20 mai 2027\").",
+  "repo": "../../repos/pinny",
+  "base": "5b002eb55e19af1be55133d0290dbb3e72776ce3",
+  "setup": [
+    "npm --prefix mobile/Pinny ci --no-audit --no-fund"
+  ],
+  "note": "Pinny"
+}

@@ -1,0 +1,11 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "solucao": "e50f6bddeac3c28e1200c3120032442390d82817",
+  "destinoDosOcultos": "mobile/Pinny/src",
+  "comando": "cd mobile/Pinny && npx jest --watchman=false oculto",
+  "escopo": [
+    "mobile/Pinny/src/features/voice/**",
+    "mobile/Pinny/src/utils/**",
+    "mobile/Pinny/modules/apple-intelligence/**"
+  ]
+}
