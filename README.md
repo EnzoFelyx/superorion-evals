@@ -104,11 +104,23 @@ São 20 mudanças reais dos meus apps, em `revisoes/`: 14 com um defeito que eu 
 
 ```bash
 uv run evals revisoes validar                     # não gasta tokens
-uv run evals revisoes rodar revisor-1 --teto 15   # GASTA TOKENS, até US$ 1 por revisão
-uv run evals revisoes medir revisor-1
+uv run evals revisoes rodar revisor-2 --teto 15   # GASTA TOKENS, até US$ 1 por revisão
+uv run evals revisoes medir revisor-2
 ```
 
 **Metas, escritas antes de rodar:** o `revisor` acha pelo menos 10 dos 14 defeitos, dá alarme falso em no máximo 2 das 6 mudanças e acha pelo menos 2 defeitos a mais que o `simples`. Se falhar, o resultado sai do mesmo jeito.
+
+A rodada `revisor-1` parou na primeira mudança: o medidor pedia a resposta por uma ferramenta que o agente `revisor` não tem, e a revisão dele não pôde ser lida. Agora os dois terminam a resposta com a lista em texto. A `revisor-2` começa do zero, com as mesmas mudanças, pistas e metas.
+
+**Resultado da `revisor-2`** (40 revisões, US$ 6,50; achados lidos um por um em `resultados/revisor-2/conferencia.md`):
+
+| Meta | `revisor` | `simples` | Cumprida |
+| --- | --- | --- | --- |
+| Achar 10 dos 14 defeitos | 14 | 14 | sim |
+| Alarme falso em até 2 das 6 mudanças | 1 | 1 | sim |
+| Achar 2 a mais que o `simples` | empate | empate | **não** |
+
+Os dois custaram US$ 0,16 por revisão. Revisar pegou o que lint, tipos e testes deixaram passar, mas as instruções do SuperOrion não mostraram vantagem sobre um pedido simples. Como os dois acharam tudo, estes defeitos são fáceis demais para separá-los. As revisões rodaram quatro por vez, então os tempos do relatório não servem para comparação.
 
 O que esta medição não mostra: os defeitos são meus, e não de um agente; o revisor roda sozinho, e no SuperOrion ele é chamado por outro agente, que lhe passa as referências; e é uma execução de cada.
 

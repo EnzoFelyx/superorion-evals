@@ -97,11 +97,27 @@ def test_only_the_reviewer_gets_my_agent_and_nobody_reads_the_whole_disk() -> No
         assert not {"Read", "Grep", "Glob", "Bash"} & set(command[command.index("--allowedTools") :])
 
 
-def test_answer_without_findings_list_is_a_failure_not_a_miss() -> None:
-    good = {"is_error": False, "structured_output": {"achados": []}, "total_cost_usd": 0.1, "duration_ms": 5}
-    assert read_answer(json.dumps(good))["findings"] == []
-    for output in ("", "erro", json.dumps({**good, "is_error": True}), json.dumps({"total_cost_usd": 0.1})):
-        assert read_answer(output)["status"] == "falhou"
+def answer(text: str, **extra: Any) -> dict[str, Any]:
+    return read_answer(json.dumps({"is_error": False, "result": text, "total_cost_usd": 0.1, **extra}))
+
+
+def test_answer_is_the_last_json_block() -> None:
+    item = finding("a.ts", "usa ```crase``` no texto")
+    assert answer(f"Li tudo.\n```json\n[]\n```\n```json\n{json.dumps([item])}\n```")["findings"] == [item]
+    assert answer("Nada a corrigir.\n```json\n[]\n```")["findings"] == []
+
+
+@pytest.mark.parametrize(
+    "text", ["", "1. a.ts:3: erro", "```json\n[{]\n```", '```json\n[{"arquivo": "a"}]\n```']
+)
+def test_answer_without_findings_list_is_a_failure_not_a_miss(text: str) -> None:
+    result = answer(text)
+    assert (result["status"], result["findings"], result["text"]) == ("falhou", None, text)
+
+
+def test_claude_error_is_a_failure() -> None:
+    assert read_answer("caiu")["status"] == "falhou"
+    assert answer("```json\n[]\n```", is_error=True)["status"] == "falhou"
 
 
 def test_report_counts_hits_false_alarms_and_what_is_left_to_check(tmp_path: Path) -> None:
