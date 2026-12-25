@@ -8,15 +8,16 @@ How I evaluated my AI agent orchestrator: **with the same model and the same tas
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![MIT license](https://img.shields.io/badge/license-MIT-green)
 
-**Short answer:** on small tasks, no. Both got everything right. SuperOrion broke fewer quality rules, but it cost more and missed my cost goal on 7 tasks. On 4 smaller fixes, measured later, both cost about the same.
+**Short answer:** on small tasks, no. Both got all 11 right. SuperOrion broke fewer quality rules, but it cost more and missed my cost goal on the first 7. On 4 smaller fixes, measured later, both cost about the same.
 
-| On 7 real tasks | Claude Code alone | SuperOrion, light mode |
+| On 11 real tasks | Claude Code alone | SuperOrion, light mode |
 | --- | --- | --- |
-| Tasks right | 7 | 7 |
-| Cost per right task | 1x | 1.35x (goal: up to 1.3x) |
+| Tasks right | 11 | 11 |
 | Quality rules broken | 2 | 0 |
+| Cost per right task, on 4 smaller fixes | 1x | 0.95x (goal: up to 1.3x) |
+| Cost per right task, on the first 7 tasks | 1x | 1.35x (goal: up to 1.3x) |
 
-[On the 4 smaller fixes](#light-mode-with-fewer-reviews-on-4-new-tasks), light mode cost 0.95x and met the goal. Each task ran once per version: this is a signal, not proof.
+The tasks are different, so [this does not prove the cost went down](#light-mode-with-fewer-reviews-on-4-new-tasks). Each task ran once per version: this is a signal, not proof.
 
 SuperOrion is private. This repository holds the tasks, the grader and the results, without its code, instructions or notes. Tasks, reports and code comments are in Portuguese.
 
