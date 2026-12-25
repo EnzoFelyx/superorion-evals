@@ -62,6 +62,10 @@ Uma observação dessa rodada, feita depois do resultado e que não muda a nota:
 - **busca:** a busca de aprendizados do `orion`, com 30 perguntas (não gasta tokens). A nota certa ficou entre os 3 primeiros trechos em 23 de 26 perguntas, mas só chegaria ao agente em **6 de 26**, porque o corte de relevância (0,50) barra o resto. Dos 7 trechos que passaram, 6 eram úteis, e nas 4 perguntas sem resposta a busca não trouxe nada. As perguntas foram escritas pelo Claude e as respostas certas, conferidas por mim antes de rodar. O corte não foi ajustado nessa rodada.
 - **busca, corte novo:** 0,37 no lugar de 0,50, e o 2º e o 3º trecho só entram com 90% da relevância do 1º. Em 20 perguntas novas, com as metas escritas antes, a nota certa chegou ao agente em **8 de 14** (com o corte antigo, 2), e a meta era 11: **não cumpriu**. As outras duas metas foram cumpridas: 8 de 11 trechos úteis, e nada entregue nas 6 sem resposta. Mantive o corte novo mesmo assim. Os números estão em `resultados/busca/relatorio.md`.
 
+- **menos-revisoes:** as 4 tarefas novas, com `puro` e `leve`, uma execução de cada (US$ 1,31). Os dois acertaram as 4 e não quebraram regra de qualidade contada. O `leve` **cumpriu a meta de custo**: 0,95 vez o `puro`, e o limite era 1,3. Os números estão em `resultados/menos-revisoes/`.
+
+Três cuidados com essa rodada, escritos depois do resultado. As tarefas são menores que as das rodadas anteriores, então 0,95 e 1,35 não se comparam. O revisor não foi chamado em nenhuma, e a regra antiga o chamaria só em `memory-entrada-acessivel`. E a diferença de 5% pode ser acaso. Em `marketplace-toque-repetido`, o projeto não tinha lint nem tipos para rodar naquele commit: a nota vem só dos testes ocultos.
+
 ## O revisor
 
 `evals revisoes` mede só o agente revisor do SuperOrion: ele acha o defeito, e quantas vezes reclama à toa?
