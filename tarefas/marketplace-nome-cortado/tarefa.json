@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-nome-cortado",
+  "title": "Reticências só em nome cortado",
+  "prompt": "Na lista de produtos, nomes que cabem inteiros aparecem com \"...\" no fim, como \"Teclado sem fio X...\". O limite é de 22 letras: até ele, o nome aparece inteiro e sem reticências; acima dele, aparecem as 22 primeiras letras e \"...\".",
+  "repo": "../../repos/marketplace-app",
+  "base": "6c3d1eb0e97cfab7ec7b386e3033ff159b292ff5",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

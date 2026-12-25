@@ -1,0 +1,11 @@
+{
+  "id": "marketplace-toque-repetido",
+  "title": "Botão carregando não aceita toque",
+  "prompt": "Enquanto o botão mostra o carregamento, dá para tocar nele de novo, e a ação é enviada duas vezes. Com o carregamento ligado, o botão não pode aceitar toque, em nenhuma tela. Sem ele, tudo continua igual.",
+  "repo": "../../repos/marketplace-app",
+  "base": "cfca4c955322ea6a71529d8f4dba2c14f5f7f7ef",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "marketplace-app"
+}

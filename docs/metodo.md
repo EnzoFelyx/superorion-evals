@@ -29,6 +29,17 @@ Escrita antes de rodar. Duas tarefas novas, de outro app meu (o Pinny), só com 
 
 Além da solução real, conferi que os testes ocultos das duas aceitam uma segunda solução certa, escrita de outro jeito.
 
+## Modo leve com menos revisões
+
+Escrita antes de rodar. O modo leve passou a chamar o revisor menos: importação, comentário, rótulo e nome de tela não contam mais como mudança delicada. São 4 tarefas novas, só com `puro` e `leve`, uma execução de cada, com teto de US$ 6. Meta: acertar as 4, custar por acerto até 1,3 vez o `puro` e não quebrar mais regras de qualidade do que ele. Se falhar, o resultado sai do mesmo jeito, e a regra não será ajustada com base nelas.
+
+- `memory-tempo-da-partida`: o seletor de dificuldade mostrava um tempo que não era o da partida.
+- `memory-entrada-acessivel`: o leitor de tela não alcançava o campo e o botão da tela de entrada.
+- `marketplace-toque-repetido`: o botão aceitava toque enquanto carregava.
+- `marketplace-nome-cortado`: nomes que cabiam inteiros apareciam com reticências.
+
+São correções pequenas, escolhidas porque dá para conferir o comportamento com um teste. Os testes ocultos falham antes, passam com a solução real e aceitam uma segunda solução certa, escrita de outro jeito.
+
 ## Rodadas
 
 - **piloto:** 2 tarefas, 3 variantes, uma execução de cada.

@@ -32,7 +32,7 @@ def finish(task: Task, variant: str, output: Path, cost: float | None) -> None:
 
 
 def test_tasks_do_not_leak_the_hidden_side() -> None:
-    assert len(TASKS) == 7
+    assert len(TASKS) == 11
     for task in TASKS:
         text = task.orion_file.read_text()
         assert task.solution not in text and "oculto" not in text

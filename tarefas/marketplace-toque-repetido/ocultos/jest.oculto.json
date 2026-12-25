@@ -1,0 +1,7 @@
+{
+  "preset": "jest-expo",
+  "rootDir": "..",
+  "testMatch": [
+    "<rootDir>/src/*.oculto.test.tsx"
+  ]
+}
