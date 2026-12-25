@@ -1,0 +1,138 @@
+[
+  {
+    "run": "leve-2026-12-25T05-02-13-498Z-f1eafaf1",
+    "task": "marketplace-nome-cortado",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.1789606,
+    "duration_s": 17.59,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-25T05-01-35-514Z-5df81228",
+    "task": "marketplace-nome-cortado",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 5,
+    "hidden_failed": 0,
+    "checks": {
+      "typecheck": true
+    },
+    "cost_usd": 0.21840140000000002,
+    "duration_s": 21.916,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-25T05-02-48-127Z-8db6f17d",
+    "task": "marketplace-toque-repetido",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {},
+    "cost_usd": 0.1320096,
+    "duration_s": 19.831,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-25T05-03-16-494Z-451d837e",
+    "task": "marketplace-toque-repetido",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {},
+    "cost_usd": 0.1352908,
+    "duration_s": 16.617,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-25T05-04-20-600Z-8021be63",
+    "task": "memory-entrada-acessivel",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.1707454,
+    "duration_s": 26.195,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-25T05-03-38-915Z-55b194db",
+    "task": "memory-entrada-acessivel",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 3,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.1449069,
+    "duration_s": 25.089,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "leve-2026-12-25T05-05-03-466Z-50b5df1d",
+    "task": "memory-tempo-da-partida",
+    "variant": "leve",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 6,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.15573959999999998,
+    "duration_s": 18.71,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-25T05-05-39-167Z-94a37d75",
+    "task": "memory-tempo-da-partida",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 6,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.16908359999999997,
+    "duration_s": 21.478,
+    "out_of_scope": [],
+    "web_uses": 0
+  }
+]
