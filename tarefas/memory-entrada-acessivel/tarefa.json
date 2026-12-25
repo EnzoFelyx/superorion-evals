@@ -1,0 +1,11 @@
+{
+  "id": "memory-entrada-acessivel",
+  "title": "Tela de entrada acessível ao leitor de tela",
+  "prompt": "Com o leitor de tela ligado, ninguém consegue entrar no jogo: a tela inicial vira um elemento só, e o campo do nome e o botão \"Entrar\" não recebem foco. Corrija. O campo precisa de um nome que o leitor anuncie, e o botão deve se anunciar como botão e dizer quando está desativado, que é enquanto o nome está vazio. Tocar fora do campo continua fechando o teclado, e a aparência não muda.",
+  "repo": "../../repos/memory-game-app",
+  "base": "fec6b99d9f8bb4af1d6b23c9a29da4bbb74a1a5d",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "memory-game-app"
+}

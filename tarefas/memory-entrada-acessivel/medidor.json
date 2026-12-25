@@ -1,0 +1,13 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/memory-game-app.git",
+  "solucao": "7480219dc14c46dbf8d012455de4b723bc364bc0",
+  "preparoDoMedidor": [
+    "npx --yes yarn@1.22.22 add --dev @testing-library/react-native@14.1.1 test-renderer@1.3.4"
+  ],
+  "destinoDosOcultos": "src",
+  "comando": "npx jest --watchman=false oculto",
+  "escopo": [
+    "src/screens/auth/**",
+    "src/app/(public)/**"
+  ]
+}

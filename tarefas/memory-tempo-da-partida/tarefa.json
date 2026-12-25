@@ -1,0 +1,11 @@
+{
+  "id": "memory-tempo-da-partida",
+  "title": "Tempo certo no seletor de dificuldade",
+  "prompt": "O seletor de dificuldade da tela inicial mostra um tempo que não é o da partida: no Fácil aparece \"45 sec\", mas a partida dura 60 segundos. Mostre o tempo real de cada dificuldade, em segundos. A duração das partidas não pode mudar.",
+  "repo": "../../repos/memory-game-app",
+  "base": "3302f1bcd9bf2cf9eb9d0c27987f74cc3dbc81ba",
+  "setup": [
+    "npx --yes yarn@1.22.22 install --frozen-lockfile"
+  ],
+  "note": "memory-game-app"
+}

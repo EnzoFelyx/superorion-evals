@@ -1,0 +1,10 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/marketplace-app.git",
+  "solucao": "8be941c1b1a7d92a3998f8eee7db05b54bda0b08",
+  "destinoDosOcultos": "src",
+  "comando": "EXPO_PUBLIC_API_URL=http://api.oculta npx jest --watchman=false oculto",
+  "escopo": [
+    "src/viewModels/Home/**",
+    "src/shared/utils/**"
+  ]
+}
