@@ -8,15 +8,16 @@ A avaliação que fiz do meu orquestrador de agentes de IA: **com o mesmo modelo
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-**Resposta curta:** em tarefas pequenas, não. Os dois acertaram tudo. O SuperOrion quebrou menos regras de qualidade, mas custou mais e não cumpriu a minha meta de custo em 7 tarefas. Em 4 correções menores, medidas depois, os dois custaram quase o mesmo.
+**Resposta curta:** em tarefas pequenas, não. Os dois acertaram as 11. O SuperOrion quebrou menos regras de qualidade, mas custou mais e não cumpriu a minha meta de custo nas 7 primeiras. Em 4 correções menores, medidas depois, os dois custaram quase o mesmo.
 
-| Em 7 tarefas reais | Claude Code sozinho | SuperOrion, modo leve |
+| Em 11 tarefas reais | Claude Code sozinho | SuperOrion, modo leve |
 | --- | --- | --- |
-| Tarefas certas | 7 | 7 |
-| Custo por acerto | 1 vez | 1,35 vez (meta: até 1,3) |
+| Tarefas certas | 11 | 11 |
 | Regras de qualidade quebradas | 2 | 0 |
+| Custo por acerto, em 4 correções menores | 1 vez | 0,95 vez (meta: até 1,3) |
+| Custo por acerto, nas 7 primeiras tarefas | 1 vez | 1,35 vez (meta: até 1,3) |
 
-[Nas 4 correções menores](#o-modo-leve-com-menos-revisões-em-4-tarefas-novas), o modo leve custou 0,95 vez e cumpriu a meta. Foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
+As tarefas são diferentes, então [isso não prova que o custo caiu](#o-modo-leve-com-menos-revisões-em-4-tarefas-novas). Foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
 
 O SuperOrion é privado. Aqui ficam as tarefas, o medidor e os resultados, sem o código, as instruções nem as notas dele.
 
