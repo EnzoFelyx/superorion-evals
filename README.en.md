@@ -1,0 +1,127 @@
+# superorion-evals
+
+How I evaluated my AI agent orchestrator: **with the same model and the same task, does SuperOrion get more right, or spend less per right answer, than Claude Code alone?**
+
+[Português](README.md) · **English**
+
+[SuperOrion case study](https://enzofelyx-dev.vercel.app/apps/superorion) · [Method and rounds in detail (Portuguese)](docs/metodo.md)
+
+![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![MIT license](https://img.shields.io/badge/license-MIT-green)
+
+**Short answer:** on small tasks, no. Both got everything right, and SuperOrion cost more. It broke fewer quality rules, but it missed my cost goal.
+
+| On 7 real tasks | Claude Code alone | SuperOrion, light mode |
+| --- | --- | --- |
+| Tasks right | 7 | 7 |
+| Cost per right task | 1x | 1.35x (goal: up to 1.3x) |
+| Quality rules broken | 2 | 0 |
+
+Each task ran once per version: this is a signal, not proof.
+
+SuperOrion is private. This repository holds the tasks, the grader and the results, without its code, instructions or notes. Tasks, reports and code comments are in Portuguese.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Real change from one of my apps] --> B[Project goes back to the previous commit]
+  B --> C[Claude Code alone]
+  B --> D[SuperOrion]
+  C --> E[Hidden tests, lint and types]
+  D --> E
+  E --> F[Grade and cost per right task]
+```
+
+1. Each task comes from the history of a project of mine that is already public.
+2. Every version gets the same request, in a clean copy without the history.
+3. The grader applies the agent's changes to another copy and runs **tests it never saw**.
+
+| Version | What it has |
+| --- | --- |
+| `puro` (plain) | Claude Code with only the task and the project rules |
+| `leve` (light) | SuperOrion with a single agent; the reviewer only steps in on sensitive or large changes |
+| `completo` (full) | All of SuperOrion: agents, references, learnings and reviewer |
+| `sem-revisor` (no reviewer) | Same as full, minus the reviewer |
+
+A task is **right** when the agent finishes and all hidden tests pass, along with whatever lint and type checks the project has. Going over US$ 3 or 45 minutes counts as wrong. No run is discarded.
+
+## Results
+
+### The four versions, on 5 tasks
+
+| Version | Right | Cost per right task | Against `puro` | Rules broken |
+| --- | --- | --- | --- | --- |
+| `puro` | 5 of 5 | US$ 0.244 | 1.00x | 2 |
+| `leve` | 5 of 5 | US$ 0.324 | 1.33x | 0 |
+| `sem-revisor` | 5 of 5 | US$ 0.463 | 1.89x | 0 |
+| `completo` | 5 of 5 | US$ 0.550 | 2.25x | 0 |
+
+Light mode came after the first rounds, because full mode cost more than twice as much for the same result. To confirm it, I used 2 new tasks from another app, without changing anything in it: 2 of 2 right, at 1.37 times the cost.
+
+### The reviewer agent, on 20 changes
+
+I planted one defect in each of 14 changes and left 6 as they were. I compared SuperOrion's reviewer with a simple review request to Claude Code.
+
+| Goal | Reviewer | Simple request | Met |
+| --- | --- | --- | --- |
+| Find 10 of the 14 defects | 14 | 14 | yes |
+| False alarm in at most 2 of the 6 changes | 1 | 1 | yes |
+| Find 2 more than the simple request | tie | tie | **no** |
+
+### The learnings search, on 20 new questions
+
+The right note reached the agent in 8 of 14 questions. The goal was 11: **not met**. For the other 6, which had no answer, the search brought nothing, as it should.
+
+## Technical decisions
+
+- **Goals come before runs.** They were written before running, and the result is published even when it is bad. The cost is publishing three missed goals.
+- **Hidden tests, not another model giving grades.** The result is repeatable and does not depend on opinion. The cost is preparing and validating one test per task, with the risk of getting it wrong.
+- **The grader makes mistakes too, and they stay on record.** One hidden test rejected a valid solution. I fixed it and kept both grades: [the original](resultados/dificeis-nota-original/relatorio.md) and [the corrected one](resultados/dificeis/relatorio.md).
+- **There is a spending cap.** `rodar` stops before a run that could go over the cap, and later picks up where it stopped.
+
+## Running it
+
+You need [uv](https://docs.astral.sh/uv/), Node 22 or newer and git.
+
+```bash
+uv sync
+uv run evals validar              # hidden tests fail before and pass with the real solution
+uv run evals revisoes validar     # planted defects get past the project's lint, types and tests
+```
+
+These commands spend no tokens. The `rodar` ones do, and need SuperOrion installed:
+
+```bash
+uv run evals rodar piloto --teto 10
+uv run evals medir piloto         # grades the runs and writes resultados/piloto/
+uv run evals qualidade piloto     # counts broken quality rules
+```
+
+**Warning:** `medir` runs the code the agent wrote, outside a sandbox.
+
+## Structure
+
+| Folder | What it has |
+| --- | --- |
+| `tarefas/` | The request the agent gets, what only the grader knows, and the hidden tests |
+| `revisoes/` | The 20 changes used to measure the reviewer |
+| `src/superorion_evals/` | The grader, in strictly typed Python with no dependencies |
+| `resultados/` | Grades and reports for each round |
+| `tests/` | More than 50 tests for the grader itself |
+
+```bash
+uv run pytest && uv run ruff check && uv run mypy
+```
+
+## Known limits
+
+- There are 7 small tasks, all from my own React Native apps, with one run each. Results may differ on larger or different projects.
+- The solutions are public on GitHub, and the agent's web search is not blocked. The report shows how many searches each run made.
+- The reviewer's defects were planted, not made by an agent, and turned out too easy to tell the two apart.
+- The search questions are not here, because they quote my notes.
+
+## License and author
+
+[MIT](LICENSE). Made by Enzo Felix, software engineer focused on AI: [portfolio](https://enzofelyx-dev.vercel.app) · [GitHub](https://github.com/EnzoFelyx) · [LinkedIn](https://www.linkedin.com/in/enzofelyx)
+
+The grader was written with Claude Code. What to measure and how much to spend went through my approval before each round.
