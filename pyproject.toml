@@ -3,6 +3,7 @@ name = "superorion-evals"
 version = "0.1.0"
 description = "Mede se o SuperOrion acerta mais, ou gasta menos por acerto, do que o Claude Code sozinho."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = []
 
