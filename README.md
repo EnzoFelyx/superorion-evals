@@ -8,7 +8,7 @@ A avaliação que fiz do meu orquestrador de agentes de IA: **com o mesmo modelo
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-**Resposta curta:** em tarefas pequenas, não. Os dois acertaram tudo, e o SuperOrion custou mais. Ele quebrou menos regras de qualidade, mas não cumpriu a minha meta de custo.
+**Resposta curta:** em tarefas pequenas, não. Os dois acertaram tudo. O SuperOrion quebrou menos regras de qualidade, mas custou mais e não cumpriu a minha meta de custo em 7 tarefas. Em 4 correções menores, medidas depois, os dois custaram quase o mesmo.
 
 | Em 7 tarefas reais | Claude Code sozinho | SuperOrion, modo leve |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ A avaliação que fiz do meu orquestrador de agentes de IA: **com o mesmo modelo
 | Custo por acerto | 1 vez | 1,35 vez (meta: até 1,3) |
 | Regras de qualidade quebradas | 2 | 0 |
 
-Foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
+[Nas 4 correções menores](#o-modo-leve-com-menos-revisões-em-4-tarefas-novas), o modo leve custou 0,95 vez e cumpriu a meta. Foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
 
 O SuperOrion é privado. Aqui ficam as tarefas, o medidor e os resultados, sem o código, as instruções nem as notas dele.
 
@@ -57,6 +57,17 @@ Uma tarefa está **certa** quando o agente termina e passam todos os testes ocul
 | `completo` | 5 de 5 | US$ 0,550 | 2,25 vezes | 0 |
 
 O modo leve nasceu depois das primeiras rodadas, porque o completo custava mais que o dobro para acertar o mesmo. Para conferir, usei 2 tarefas novas, de outro app, sem mudar nada nele: 2 de 2 certas, por 1,37 vez o custo.
+
+### O modo leve com menos revisões, em 4 tarefas novas
+
+Depois dessas rodadas, o modo leve passou a chamar o revisor só quando a mudança mexe de verdade em login, permissão, pagamento ou dados, e não quando só cita um nome. Medi em 4 correções novas, sem usar as 7 anteriores.
+
+| Versão | Acertos | Custo por acerto | Contra o `puro` | Regras quebradas |
+| --- | --- | --- | --- | --- |
+| `puro` | 4 de 4 | US$ 0,17 | 1,00 vez | 0 |
+| `leve` | 4 de 4 | US$ 0,16 | 0,95 vez | 0 |
+
+A meta de até 1,3 vez foi **cumprida**, mas isso **não prova que o custo caiu de 1,35 para 0,95 vez**. Estas tarefas são menores, o revisor não foi chamado em nenhuma e, com a regra antiga, seria chamado em uma. O que dá para dizer: em correção pequena sem revisor, os dois custam quase o mesmo.
 
 ### O agente revisor, em 20 mudanças
 
@@ -115,7 +126,7 @@ uv run pytest && uv run ruff check && uv run mypy
 
 ## Limites conhecidos
 
-- São 7 tarefas pequenas, todas de apps meus em React Native, com uma execução de cada. O resultado pode ser outro em projetos maiores ou diferentes.
+- São 11 tarefas pequenas, todas de apps meus em React Native, com uma execução de cada. O resultado pode ser outro em projetos maiores ou diferentes.
 - As soluções são públicas no GitHub, e a busca na web do agente não é bloqueada. O relatório mostra quantas buscas houve em cada execução.
 - Os defeitos do revisor foram plantados, não cometidos por um agente, e se mostraram fáceis demais para separar os dois.
 - As perguntas da busca ficam fora daqui, porque citam as minhas notas.
