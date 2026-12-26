@@ -8,15 +8,15 @@ How I evaluated my AI agent orchestrator: **with the same model and the same tas
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![MIT license](https://img.shields.io/badge/license-MIT-green)
 
-**Short answer:** on large steps, it gets more right, at a higher cost. On small tasks, both get everything right.
+**Short answer:** on large steps, it got more right, at a higher cost; light mode landed in between. On small tasks, both get everything right.
 
-| On 3 large steps, 3 runs each | Claude Code alone | SuperOrion, full mode |
-| --- | --- | --- |
-| Runs right | 7 of 9 | 9 of 9 (goal: 2 more) |
-| Cost per right run | US$ 1.49 | US$ 1.98, or 1.32x (goal: up to 1.3x) |
-| Median time | 6 min | 12 min |
+| On 3 large steps, 3 runs each | Claude Code alone | SuperOrion, light mode | SuperOrion, full mode |
+| --- | --- | --- | --- |
+| Runs right | 7 of 9 | 8 of 9 (goal: 8) | 9 of 9 (goal: 2 more than Claude Code) |
+| Cost per right run (goal: up to 1.3x) | US$ 1.49 | US$ 1.75, or 1.17x | US$ 1.98, or 1.32x |
+| Median time | 6 min | 7 min | 12 min |
 
-The behavior came out right in all 18 runs. Claude Code alone lost 2 because the tests it wrote failed lint and, in one of them, type checks too. [Details and caveats](#large-steps-on-3-repeated-tasks).
+The behavior came out right in all 27 runs. What failed 2 of Claude Code's runs and 1 of light mode's were the tests they wrote themselves, with lint or type errors. [Details and caveats](#large-steps-on-3-repeated-tasks).
 
 | On 11 small tasks | Claude Code alone | SuperOrion, light mode |
 | --- | --- | --- |
@@ -60,15 +60,15 @@ A task is **right** when the agent finishes and all hidden tests pass, along wit
 
 These are whole steps from my projects: the usage limits and the captcha of a Python API, and the favorites and history tabs of a React Native app. Each ran 3 times per version.
 
-| Task | `puro` | `completo` |
-| --- | --- | --- |
-| `orion-match-limites` | 3 of 3, US$ 1.48 | 3 of 3, US$ 2.20 |
-| `orion-match-captcha` | 2 of 3, US$ 1.09 | 3 of 3, US$ 1.34 |
-| `lexi-favoritos-historico` | 2 of 3, US$ 1.91 | 3 of 3, US$ 2.38 |
+| Task | `puro` | `leve` | `completo` |
+| --- | --- | --- | --- |
+| `orion-match-limites` | 3 of 3, US$ 1.48 | 3 of 3, US$ 1.68 | 3 of 3, US$ 2.20 |
+| `orion-match-captcha` | 2 of 3, US$ 1.09 | 3 of 3, US$ 1.25 | 3 of 3, US$ 1.34 |
+| `lexi-favoritos-historico` | 2 of 3, US$ 1.91 | 2 of 3, US$ 2.60 | 3 of 3, US$ 2.38 |
 
-The amount is the cost per right run. The goal of 2 more right runs was **met**, just barely, and the cost goal was **not**: it came out at 1.32x. Neither broke a quality rule.
+The amount is the cost per right run. `completo` **met** its goal of 2 more right runs, just barely, and **missed** the cost goal: it came out at 1.32x. `leve`, measured later, **met** its goals: at least 8 right, also just barely, and up to 1.3x the cost. None of them broke a quality rule.
 
-Three caveats: a 2-run difference out of 9 can still be chance. Leaving correctness aside, `completo` cost 1.70x as much as `puro`. And `leve`, which also runs lint, types and tests at the end, has not been measured on these steps yet.
+Three caveats: a difference of 1 or 2 runs out of 9 can still be chance. Leaving correctness aside, `completo` cost 1.70x as much as `puro`, and `leve` 1.34x. And `leve` only becomes the default on large steps after new tasks confirm it.
 
 ### The four versions, on 5 small tasks
 
