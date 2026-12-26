@@ -1,0 +1,11 @@
+{
+  "id": "orion-match-captcha",
+  "title": "Captcha antes da análise",
+  "prompt": "Bots podem gastar a cota da análise. Exija o captcha Cloudflare Turnstile em `POST /analyses`.\n\nEntrada\n- Campo opcional `captcha_token` no corpo, com até 2048 caracteres; maior que isso é pedido inválido, como os outros. O código nunca aparece em log nem em erro.\n\nConferência\n- `POST https://challenges.cloudflare.com/turnstile/v0/siteverify`, em JSON, só com `secret` e `response`: não envie o IP da pessoa. Use o `httpx2`, que já está no projeto, com limite de 2 segundos no total.\n- Segue quando `success` é verdadeiro e o `hostname` da resposta é o host de `ALLOWED_ORIGIN`.\n- Código ausente ou vazio (sem nem chamar a Cloudflare), vencido, repetido, recusado ou de outro site: 403, `captcha_failed`, \"Não consegui confirmar que você é uma pessoa. Recarregue a página e tente de novo.\"\n- Cloudflare com problema (rede, demora, HTTP 5xx, 429, resposta fora do formato ou o código `internal-error`): a análise continua, com um aviso no log. Os limites por dia seguem valendo.\n- A nossa chave recusada (`missing-input-secret` ou `invalid-input-secret`, com qualquer status HTTP): não libera. Responde 503 `model_unavailable` e registra um erro no log, sem a chave.\n- Um 4xx com um código recusado pela Cloudflare não é queda dela: um código inventado não pode passar.\n\nOrdem\n- Tamanho do corpo, país e texto continuam vindo antes; depois o captcha, a contagem e a IA. Pedido recusado no captcha não gasta o limite do visitante nem chama a IA.\n\nConfiguração\n- `TURNSTILE_SECRET_KEY`: obrigatória fora de `development` e `test`; sem ela, ou vazia, a API não liga e o erro cita o nome. Em `development` e `test`, a falta dela desliga o captcha.\n\nOs erros saem no formato único da API e com os cabeçalhos de CORS. Escreva os testes e atualize o `.env.example`.",
+  "repo": "../../repos/vaga-portfolio-api",
+  "base": "d145d6e793cdd11b2b8ea027fe16d81bde907852",
+  "setup": [
+    "uv sync --locked"
+  ],
+  "note": "vaga-portfolio-api"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "lexi-favoritos-historico",
+  "title": "Abas de favoritos e histórico",
+  "prompt": "As abas History e Favorites ainda são telas provisórias. Deixe as duas prontas e faça o favorito funcionar no detalhe da palavra. Tudo fica no aparelho, nas tabelas `history` e `favorites` que já existem, para quem usa sem conta (`user_id` nulo).\n\nCoração no detalhe da palavra\n- Aparece só quando a palavra foi encontrada. O leitor de tela ouve \"Save hello to favorites\" ou, se já for favorita, \"Remove hello from favorites\", com o estado selecionado.\n- Muda na hora, sem esperar gravar. Se gravar falhar, volta ao que era e mostra um alerta do sistema com o título \"Couldn't save the favorite\".\n\nAba Favorites\n- Mostra as palavras salvas, da mais recente para a mais antiga, sem repetir, com a contagem \"1 saved word\" ou \"2 saved words\".\n- Vazia: título \"Keep the words you love\".\n- Falha ao ler: \"Couldn't load your favorites\", com o botão \"Try again\".\n\nAba History\n- Mostra as palavras abertas, da mais recente para a mais antiga, sem repetir: rever uma palavra a leva para o topo. Contagem \"1 word viewed\" ou \"3 words viewed\".\n- Botão \"Clear\": pede confirmação num alerta do sistema com o título \"Clear history?\" e os botões \"Cancel\" e \"Clear\". Confirmado, apaga o histórico e mostra o estado vazio; os favoritos não mudam. Se apagar falhar, as palavras continuam e aparece um alerta com o título \"Couldn't clear the history\".\n- Vazia: título \"A fresh page awaits\".\n- Falha ao ler: \"Couldn't load your history\", com o botão \"Try again\".\n\nAs duas abas\n- Usam a mesma grade de cards da lista de palavras. Tocar numa palavra abre o detalhe dizendo de qual lista ela veio (`history` ou `favorites`) e em que posição estava.\n- O estado vazio tem o botão \"Explore word list\", que leva para a lista de palavras.\n- Refletem na hora o que mudou no detalhe, sem precisar reabrir o app.\n- Os títulos são lidos como cabeçalho pelo leitor de tela.\n\nPrevious/Next a partir dessas abas fica para depois. Escreva os testes.",
+  "repo": "../../repos/lexi-mobile-challenge",
+  "base": "6db8fa3ef883962683e0828d71c727db6a5e2364",
+  "setup": [
+    "npm ci --no-audit --no-fund"
+  ],
+  "note": "Lexi"
+}

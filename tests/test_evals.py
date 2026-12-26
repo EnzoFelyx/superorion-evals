@@ -10,12 +10,13 @@ from superorion_evals.grading import (
     count_web_uses,
     outside_scope,
     parse_jest,
+    parse_pytest,
     required_checks,
 )
 from superorion_evals.metrics import summarize_all
 from superorion_evals.quality import measure_quality, quality_report
 from superorion_evals.report import build_report
-from superorion_evals.runner import RUN_LIMIT_USD, VARIANTS, plan, run_missing, spent
+from superorion_evals.runner import OUT_OF_QUOTA, RUN_LIMIT_USD, VARIANTS, plan, run_dirs, run_missing, spent
 from superorion_evals.search import Hit, Question, load_questions, summarize_search
 from superorion_evals.tasks import Task, load_tasks
 
@@ -25,14 +26,16 @@ PILOT = load_tasks(ROOT, ["memory-contagem-abandonada", "marketplace-filtro-vazi
 GRADE = Grade("r1", "t", "puro", "sonnet", True, "terminou", 3, 0, {"lint": True}, 0.5, 60.0, (), 0)
 
 
-def finish(task: Task, variant: str, output: Path, cost: float | None) -> None:
-    folder = output / task.id / f"{variant}-2026"
+def finish(
+    task: Task, variant: str, output: Path, cost: float | None, number: int = 0, status: str = "terminou"
+) -> None:
+    folder = output / task.id / f"{variant}-2026-{number}"
     folder.mkdir(parents=True)
-    (folder / "resultado.json").write_text(json.dumps({"costUsd": cost}))
+    (folder / "resultado.json").write_text(json.dumps({"costUsd": cost, "status": status}))
 
 
 def test_tasks_do_not_leak_the_hidden_side() -> None:
-    assert len(TASKS) == 11
+    assert len(TASKS) == 14
     for task in TASKS:
         text = task.orion_file.read_text()
         assert task.solution not in text and "oculto" not in text
@@ -204,3 +207,80 @@ def test_quality_report_groups_by_variant(tmp_path: Path) -> None:
         (tmp_path / name / "resultado.json").write_text(json.dumps({"task": "t", "variant": "puro"}))
         (tmp_path / name / "mudancas.patch").write_text(patch_of("src/a.ts", line))
     assert "| puro | 2 | 1 | 0 de 2 |" in quality_report([tmp_path / "a", tmp_path / "b"])
+
+
+@pytest.mark.parametrize(
+    ("output", "expected"),
+    [
+        ("...\n19 passed in 2.10s\n", HiddenResult(19, 0)),
+        ("===== \x1b[31m2 failed\x1b[0m, 17 passed, 1 warning in 3.21s =====", HiddenResult(17, 2)),
+        ("1 passed, 2 errors in 0.50s", HiddenResult(1, 2)),
+        ("5 passed in 65.00s (0:01:05)", HiddenResult(5, 0)),
+        ("no tests ran in 0.01s", HiddenResult(0, 1)),
+        ("", HiddenResult(0, 1)),
+    ],
+)
+def test_parse_pytest(output: str, expected: HiddenResult) -> None:
+    assert parse_pytest(output) == expected
+
+
+@pytest.mark.parametrize(
+    ("lines", "expected"),
+    [
+        (["+def a(x: Any) -> Any: ...", "+b: dict[str, Any] = {}"], (3, 0)),
+        (["+from typing import Any", "+# Any texto"], (0, 0)),
+        (["+    except Exception as error:", "+        # tudo bem", "+        pass"], (0, 1)),
+        (["+    except:", "+        pass"], (0, 1)),
+        (["+    except ValueError:", "+        pass"], (0, 0)),
+        (["+    except Exception:", "+        raise"], (0, 0)),
+        (['+color = "#ffffff"'], (0, 0)),
+    ],
+)
+def test_quality_reads_python(lines: list[str], expected: tuple[int, int]) -> None:
+    found = measure_quality(patch_of("app/a.py", *lines))
+    assert (found.any_types, found.silent_catches, found.fixed_colors) == (*expected, 0)
+
+
+def test_quality_knows_python_tests() -> None:
+    found = measure_quality(patch_of("tests/fake.py", "+a: Any = 1"))
+    assert found.has_tests and found.broken_rules == 0
+
+
+def test_repeated_runs_go_one_lap_at_a_time() -> None:
+    order = plan(PILOT, ("puro", "completo"), times=2)
+    assert len(order) == 4 * len(PILOT)
+    assert sorted(variant for _, variant in order[: 2 * len(PILOT)]) == sorted(
+        ["puro", "completo"] * len(PILOT)
+    )
+    assert [order[0][1], order[2 * len(PILOT)][1]] == ["puro", "completo"]
+
+
+def test_repeated_runs_resume_where_they_stopped(tmp_path: Path) -> None:
+    ran: list[tuple[str, str]] = []
+
+    def execute(task: Task, variant: str, output: Path) -> None:
+        ran.append((task.id, variant))
+        finish(task, variant, output, 0.1, len(ran))
+
+    assert len(run_missing(PILOT, tmp_path, 3.25, execute, ("puro",), times=3)) == 3 * len(PILOT) - 3
+    assert run_missing(PILOT, tmp_path, 10, execute, ("puro",), times=3) == []
+    assert sorted(ran) == sorted((task.id, "puro") for task in PILOT * 3)
+
+
+def test_runner_stops_when_a_run_is_cut_short(tmp_path: Path) -> None:
+    """A cota do plano acabou no meio: as próximas cairiam igual, e a cortada não vale nota."""
+
+    def execute(task: Task, variant: str, output: Path) -> None:
+        finish(task, variant, output, 0.4, status="erro")
+
+    left = run_missing(PILOT, tmp_path, 10, execute, ("puro",))
+    assert len(left) == len(PILOT) - 1
+    [folder] = run_dirs(tmp_path)
+    folder.rename(folder.with_name(f"{OUT_OF_QUOTA}{folder.name}"))
+    assert run_dirs(tmp_path) == [] and spent(tmp_path) == 0.4
+    assert len(run_missing(PILOT, tmp_path, 10, execute, ("puro",))) == len(PILOT) - 1
+
+
+def test_report_shows_the_spread_of_each_task() -> None:
+    report = build_report([replace(GRADE, cost_usd=1.0), replace(GRADE, cost_usd=1.5, correct=False)])
+    assert "| 1 de 2 | US$ 2,50 | US$ 1,00 a US$ 1,50 |" in report

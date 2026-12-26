@@ -15,7 +15,7 @@ from superorion_evals.workspace import IGNORED_IN_PATCH, Workspace
 TEST_TIMEOUT_S = 300
 FINISHED = "terminou"
 # Testes e documentação do próprio agente não são mudança fora do escopo.
-ALWAYS_IN_SCOPE = ("*.md", "*.test.ts", "*.test.tsx", "*/__tests__/*")
+ALWAYS_IN_SCOPE = ("*.md", "*.test.ts", "*.test.tsx", "*/__tests__/*", "tests/*")
 # O `test` do projeto fica de fora: ele inclui os testes que o próprio agente escreveu.
 REQUIRED_CHECKS = ("lint", "typecheck")
 WEB_TOOLS = ("WebFetch", "WebSearch")
@@ -67,6 +67,18 @@ def parse_jest(output: str) -> HiddenResult:
     return HiddenResult(passed=found.get("passed", 0), failed=found.get("failed", 0))
 
 
+def parse_pytest(output: str) -> HiddenResult:
+    """Lê a última linha do pytest: `1 failed, 2 passed in 3.21s`. Erro de coleta conta como falha."""
+    lines = re.findall(r"^=*\s*(\d+ \w+.* in [\d.]+s.*)$", ANSI.sub("", output), re.MULTILINE)
+    found = {
+        kind.removesuffix("s"): int(count)
+        for count, kind in re.findall(r"(\d+) (failed|passed|errors?)", lines[-1] if lines else "")
+    }
+    if not found:
+        return HiddenResult(passed=0, failed=1)
+    return HiddenResult(found.get("passed", 0), found.get("failed", 0) + found.get("error", 0))
+
+
 def run_hidden_tests(workspace: Workspace) -> HiddenResult:
     """Os testes ocultos entram depois da solução, por cima dela: o agente não consegue trocá-los."""
     task = workspace.task
@@ -84,8 +96,9 @@ def run_hidden_tests(workspace: Workspace) -> HiddenResult:
         )
     except subprocess.TimeoutExpired:
         return HiddenResult(passed=0, failed=1)
-    result = parse_jest(done.stdout + done.stderr)
-    # Teste verde com o Jest saindo com erro (arquivo que não carregou, por exemplo) não é acerto.
+    parse = parse_pytest if "pytest" in task.command else parse_jest
+    result = parse(done.stdout + done.stderr)
+    # Teste verde com o comando saindo com erro (arquivo que não carregou, por exemplo) não é acerto.
     if done.returncode != 0 and result.failed == 0:
         return HiddenResult(passed=result.passed, failed=1)
     return result

@@ -9,8 +9,9 @@ from pathlib import Path
 
 from superorion_evals.report import table
 
-CODE = (".ts", ".tsx", ".js", ".jsx")
-TEST = re.compile(r"\.(test|spec)\.[jt]sx?$|(^|/)__tests__/")
+SCRIPT = (".ts", ".tsx", ".js", ".jsx")
+PYTHON = (".py",)
+TEST = re.compile(r"\.(test|spec)\.[jt]sx?$|(^|/)(__tests__|tests)/|(^|/)test_[^/]+\.py$")
 # É nestes arquivos que a cor deve ficar.
 COLOR_HOME = re.compile(r"(colors?|theme|tokens)\.[jt]s$|(^|/)theme/", re.IGNORECASE)
 
@@ -21,6 +22,11 @@ SILENT_CATCH = re.compile(
     rf"\bcatch\s*(?:\([^)]*\)\s*)?{EMPTY_BLOCK}"
     rf"|\.catch\(\s*\([^)]*\)\s*=>\s*(?:{EMPTY_BLOCK}|null|undefined)\s*,?\s*\)",
     re.DOTALL,
+)
+PYTHON_ANY = re.compile(r"(?::|->|[\[|,(])\s*Any\b")
+# `except ErroEspecífico: pass` seguido do tratamento é um estilo válido; o que esconde defeito é o amplo.
+PYTHON_SILENT_EXCEPT = re.compile(
+    r"\bexcept(?:\s+(?:Base)?Exception(?:\s+as\s+\w+)?)?\s*:(?:\s|#[^\n]*)*(?:pass\b|\.\.\.)"
 )
 FIXED_COLOR = re.compile(r"""["']#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})["']|\brgba?\(""", re.IGNORECASE)
 
@@ -49,6 +55,20 @@ class FileChange:
         added = len(pattern.findall(self.after)) - len(pattern.findall(self.before))
         return max(0, added)
 
+    @property
+    def any_types(self) -> int:
+        return self.new_matches(PYTHON_ANY if self.path.endswith(PYTHON) else ANY_TYPE)
+
+    @property
+    def silent_catches(self) -> int:
+        return self.new_matches(PYTHON_SILENT_EXCEPT if self.path.endswith(PYTHON) else SILENT_CATCH)
+
+    @property
+    def fixed_colors(self) -> int:
+        if self.path.endswith(PYTHON) or COLOR_HOME.search(self.path):
+            return 0
+        return self.new_matches(FIXED_COLOR)
+
 
 def parse_patch(patch: str) -> list[FileChange]:
     changes = []
@@ -70,14 +90,12 @@ def parse_patch(patch: str) -> list[FileChange]:
 
 
 def measure_quality(patch: str) -> Quality:
-    changes = [change for change in parse_patch(patch) if change.path.endswith(CODE)]
+    changes = [change for change in parse_patch(patch) if change.path.endswith(SCRIPT + PYTHON)]
     app = [change for change in changes if not TEST.search(change.path)]
     return Quality(
-        any_types=sum(change.new_matches(ANY_TYPE) for change in app),
-        silent_catches=sum(change.new_matches(SILENT_CATCH) for change in app),
-        fixed_colors=sum(
-            change.new_matches(FIXED_COLOR) for change in app if not COLOR_HOME.search(change.path)
-        ),
+        any_types=sum(change.any_types for change in app),
+        silent_catches=sum(change.silent_catches for change in app),
+        fixed_colors=sum(change.fixed_colors for change in app),
         has_tests=len(app) < len(changes),
     )
 
@@ -110,7 +128,7 @@ def quality_report(run_dirs: Iterable[Path]) -> str:
                 table(["Variante", "Execuções", "Regras quebradas", "Trouxe testes"], summary),
                 "## Todas as execuções",
                 table(
-                    ["Tarefa", "Variante", "`any`", "`catch` vazio", "Cor fixa", "Trouxe testes"],
+                    ["Tarefa", "Variante", "`any`", "`catch` ou `except` vazio", "Cor fixa", "Trouxe testes"],
                     sorted(runs),
                 ),
                 "Conta só o que a mudança trouxe ao código do app, sem os testes. Não muda a nota.",
