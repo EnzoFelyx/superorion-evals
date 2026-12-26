@@ -8,15 +8,15 @@ A avaliação que fiz do meu orquestrador de agentes de IA: **com o mesmo modelo
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-**Resposta curta:** em etapa grande, ele acerta mais, por um custo maior. Em tarefa pequena, os dois acertam tudo.
+**Resposta curta:** em etapa grande, ele acertou mais, por um custo maior; o modo leve ficou no meio. Em tarefa pequena, os dois acertam tudo.
 
-| Em 3 etapas grandes, 3 vezes cada | Claude Code sozinho | SuperOrion, modo completo |
-| --- | --- | --- |
-| Execuções certas | 7 de 9 | 9 de 9 (meta: 2 a mais) |
-| Custo por acerto | US$ 1,49 | US$ 1,98, ou 1,32 vez (meta: até 1,3) |
-| Tempo mediano | 6 min | 12 min |
+| Em 3 etapas grandes, 3 vezes cada | Claude Code sozinho | SuperOrion, modo leve | SuperOrion, modo completo |
+| --- | --- | --- | --- |
+| Execuções certas | 7 de 9 | 8 de 9 (meta: 8) | 9 de 9 (meta: 2 a mais que o Claude Code) |
+| Custo por acerto (meta: até 1,3 vez) | US$ 1,49 | US$ 1,75, ou 1,17 vez | US$ 1,98, ou 1,32 vez |
+| Tempo mediano | 6 min | 7 min | 12 min |
 
-O comportamento saiu certo nas 18 execuções. O Claude Code sozinho perdeu 2 porque os testes que ele escreveu não passaram no lint e, em uma delas, nem nos tipos. [Detalhes e cuidados](#etapas-grandes-em-3-tarefas-repetidas).
+O comportamento saiu certo nas 27 execuções. O que reprovou 2 do Claude Code sozinho e 1 do modo leve foram os testes que eles mesmos escreveram, com erro de lint ou de tipos. [Detalhes e cuidados](#etapas-grandes-em-3-tarefas-repetidas).
 
 | Em 11 tarefas pequenas | Claude Code sozinho | SuperOrion, modo leve |
 | --- | --- | --- |
@@ -60,15 +60,15 @@ Uma tarefa está **certa** quando o agente termina e passam todos os testes ocul
 
 São etapas inteiras de projetos meus: os limites de uso e o captcha de uma API em Python, e as abas de favoritos e histórico de um app em React Native. Cada uma rodou 3 vezes em cada versão.
 
-| Tarefa | `puro` | `completo` |
-| --- | --- | --- |
-| `orion-match-limites` | 3 de 3, US$ 1,48 | 3 de 3, US$ 2,20 |
-| `orion-match-captcha` | 2 de 3, US$ 1,09 | 3 de 3, US$ 1,34 |
-| `lexi-favoritos-historico` | 2 de 3, US$ 1,91 | 3 de 3, US$ 2,38 |
+| Tarefa | `puro` | `leve` | `completo` |
+| --- | --- | --- | --- |
+| `orion-match-limites` | 3 de 3, US$ 1,48 | 3 de 3, US$ 1,68 | 3 de 3, US$ 2,20 |
+| `orion-match-captcha` | 2 de 3, US$ 1,09 | 3 de 3, US$ 1,25 | 3 de 3, US$ 1,34 |
+| `lexi-favoritos-historico` | 2 de 3, US$ 1,91 | 2 de 3, US$ 2,60 | 3 de 3, US$ 2,38 |
 
-O valor é o custo por acerto. A meta de 2 acertos a mais foi **cumprida**, no limite, e a de custo, **não**: deu 1,32 vez. Nenhum dos dois quebrou regra de qualidade.
+O valor é o custo por acerto. O `completo` **cumpriu** a meta de 2 acertos a mais, no limite, e **não** a de custo: deu 1,32 vez. O `leve`, medido depois, **cumpriu** as dele: pelo menos 8 certas, também no limite, e até 1,3 vez o custo. Ninguém quebrou regra de qualidade.
 
-Três cuidados: 2 acertos de diferença em 9 ainda podem ser acaso. Sem olhar os acertos, o `completo` custou 1,70 vez o `puro`. E o `leve`, que também roda lint, tipos e testes no fim, ainda não foi medido nessas etapas.
+Três cuidados: 1 ou 2 acertos de diferença em 9 ainda podem ser acaso. Sem olhar os acertos, o `completo` custou 1,70 vez o `puro`, e o `leve`, 1,34 vez. E o `leve` só vira padrão em etapa grande depois de confirmar em tarefas novas.
 
 ### As quatro versões, em 5 tarefas pequenas
 
