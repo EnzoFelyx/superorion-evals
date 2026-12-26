@@ -1,0 +1,326 @@
+[
+  {
+    "run": "completo-2026-12-26T03-58-18-531Z-2abb89b8",
+    "task": "lexi-favoritos-historico",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.61277084,
+    "duration_s": 988.727,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T04-50-50-263Z-961cbe5e",
+    "task": "lexi-favoritos-historico",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.3566094049999995,
+    "duration_s": 749.146,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T09-42-34-392Z-2356f44e",
+    "task": "lexi-favoritos-historico",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.1844176650000007,
+    "duration_s": 759.272,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T03-51-47-829Z-1ed76e05",
+    "task": "lexi-favoritos-historico",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.2228648000000002,
+    "duration_s": 357.952,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T05-03-53-781Z-cbe2a979",
+    "task": "lexi-favoritos-historico",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.3055338000000003,
+    "duration_s": 390.471,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T09-36-10-559Z-a4348bd0",
+    "task": "lexi-favoritos-historico",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": false,
+    "status": "terminou",
+    "hidden_passed": 12,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": false,
+      "typecheck": false
+    },
+    "cost_usd": 1.3001653000000002,
+    "duration_s": 350.271,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T04-15-23-188Z-64dced7f",
+    "task": "orion-match-captcha",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.324016185,
+    "duration_s": 430.978,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T05-14-49-055Z-e67d153a",
+    "task": "orion-match-captcha",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.253388285,
+    "duration_s": 414.981,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T09-55-48-457Z-6beee921",
+    "task": "orion-match-captcha",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.4471082700000002,
+    "duration_s": 472.715,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T04-22-44-047Z-828a43d8",
+    "task": "orion-match-captcha",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": false,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": false,
+      "typecheck": true
+    },
+    "cost_usd": 0.8100470000000001,
+    "duration_s": 224.072,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T05-11-01-303Z-fff7ce0b",
+    "task": "orion-match-captcha",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.7709026999999999,
+    "duration_s": 219.137,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T10-03-51-000Z-2077917b",
+    "task": "orion-match-captcha",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 31,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 0.6084662,
+    "duration_s": 173.716,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T04-33-40-530Z-d408e7b9",
+    "task": "orion-match-limites",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.415619985,
+    "duration_s": 909.836,
+    "out_of_scope": [],
+    "web_uses": 4
+  },
+  {
+    "run": "completo-2026-12-26T09-16-03-767Z-b01d4da6",
+    "task": "orion-match-limites",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.10881356,
+    "duration_s": 714.051,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "completo-2026-12-26T10-16-05-416Z-f0bae4a6",
+    "task": "orion-match-limites",
+    "variant": "completo",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 2.0741245900000003,
+    "duration_s": 671.187,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T04-26-41-506Z-cd2bbe2c",
+    "task": "orion-match-limites",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.2600702999999998,
+    "duration_s": 412.997,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T09-28-05-081Z-eb3714f2",
+    "task": "orion-match-limites",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.5654452,
+    "duration_s": 479.061,
+    "out_of_scope": [],
+    "web_uses": 0
+  },
+  {
+    "run": "puro-2026-12-26T10-06-53-046Z-a39d1acd",
+    "task": "orion-match-limites",
+    "variant": "puro",
+    "model": "sonnet",
+    "correct": true,
+    "status": "terminou",
+    "hidden_passed": 23,
+    "hidden_failed": 0,
+    "checks": {
+      "lint": true,
+      "typecheck": true
+    },
+    "cost_usd": 1.6034622,
+    "duration_s": 546.427,
+    "out_of_scope": [],
+    "web_uses": 0
+  }
+]
