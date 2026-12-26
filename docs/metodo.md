@@ -10,7 +10,7 @@ Estas regras foram escritas antes da primeira execução:
 - **Errada:** qualquer outra coisa, inclusive passar de US$ 3 ou de 45 minutos.
 - **Custo por acerto:** o gasto de todas as execuções da variante, com as erradas, dividido pelos acertos.
 - **Fora do escopo:** arquivos de código alterados que a tarefa não pedia. É informado, mas não muda a nota.
-- Nenhuma execução é repetida nem descartada, e todas aparecem no relatório.
+- Nenhuma execução é repetida nem descartada, e todas aparecem no relatório. A única exceção, criada depois para as [etapas grandes](#etapas-grandes-e-repetidas), é a que a cota do plano corta no meio.
 
 ## Qualidade
 
@@ -39,6 +39,36 @@ Escrita antes de rodar. O modo leve passou a chamar o revisor menos: importaçã
 - `marketplace-nome-cortado`: nomes que cabiam inteiros apareciam com reticências.
 
 São correções pequenas, escolhidas porque dá para conferir o comportamento com um teste. Os testes ocultos falham antes, passam com a solução real e aceitam uma segunda solução certa, escrita de outro jeito.
+
+## Etapas grandes e repetidas
+
+Escrita antes de rodar. As 11 tarefas anteriores são pequenas, de apps em React Native e com uma execução de cada. Aqui são 3 etapas inteiras, de projetos meus, e duas delas são de uma API em Python:
+
+- `orion-match-limites`: limite por visitante e por dia, com Redis, privacidade e corpo máximo.
+- `orion-match-captcha`: captcha antes da análise, com cada falha tratada do jeito certo.
+- `lexi-favoritos-historico`: as abas de favoritos e histórico, do banco à tela.
+
+São duas variantes, `puro` e `completo`, porque o completo é o que o `orion run` escolhe sozinho em etapa com mais de 2 tarefas. Cada tarefa roda 3 vezes em cada uma: 18 execuções, uma volta inteira por vez.
+
+**A pergunta:** em etapa grande, o time de agentes acerta mais, ou acerta gastando menos?
+
+**Metas**, com o resultado publicado do mesmo jeito se falharem:
+
+1. O `completo` acerta pelo menos 2 execuções a mais que o `puro`, nas 9 de cada.
+2. O custo por acerto dele é de até 1,3 vez o do `puro`.
+3. Ele não quebra mais regras de qualidade do que o `puro`.
+
+O SuperOrion se justifica em etapa grande se cumprir a 1 ou a 2, e também a 3. Se os dois acertarem quase tudo, a meta 1 não tem como ser cumprida, e o que decide é o custo.
+
+**O que muda nas regras, só nesta rodada:** o limite por execução sobe de US$ 3 para US$ 4 nas duas variantes, porque uma etapa grande do modo completo já custou perto de US$ 2,70. E uma execução cortada pela cota do meu plano não diz nada sobre o agente: ela sai da nota e é refeita, com o gasto somado e o número de casos informado. Qualquer outra queda conta como errada.
+
+**Testes ocultos:** falham antes e passam com a solução real. Também aceitam uma segunda solução certa, escrita de outro jeito, e reprovam a real com um defeito colocado de propósito.
+
+**Limites que já conheço:**
+
+- As três etapas foram feitas originalmente com a ajuda de agentes, e as da API com o próprio SuperOrion. O `CLAUDE.md` que as duas variantes leem veio desse processo.
+- As soluções são públicas. As buscas na web aparecem no relatório.
+- São 9 execuções por variante, em 3 tarefas: uma diferença de 1 acerto pode ser acaso.
 
 ## Rodadas
 
