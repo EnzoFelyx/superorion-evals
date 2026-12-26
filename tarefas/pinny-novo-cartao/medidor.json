@@ -1,0 +1,9 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/Pinny.git",
+  "solucao": "9b8d5b5ccefb187d313510e87ae9da12abb04aef",
+  "destinoDosOcultos": "mobile/Pinny/src",
+  "comando": "cd mobile/Pinny && npx jest --watchman=false oculto",
+  "escopo": [
+    "mobile/Pinny/src/**"
+  ]
+}

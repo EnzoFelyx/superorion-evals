@@ -1,0 +1,11 @@
+{
+  "id": "orion-match-erros",
+  "title": "Erros no formato único e CORS",
+  "prompt": "Todo erro da API precisa sair no mesmo formato, sem vazar nada, e só o site pode chamá-la pelo navegador. O corpo do erro tem só `code` e `message`, com a mensagem em pt-BR.\n\n- [ ] Rota inexistente: 404, `not_found`, \"Endereço não encontrado.\" Método não permitido: 405, `method_not_allowed`, \"Método não permitido para este endereço.\", mantendo o cabeçalho `Allow`. Qualquer outro erro HTTP levantado por uma rota mantém o status e os cabeçalhos dele e sai como `request_failed`, \"Não foi possível atender o pedido.\", sem repetir o detalhe original.\n- [ ] Dados inválidos: 422, `invalid_request`, \"Os dados enviados são inválidos.\" O que foi enviado nunca volta na resposta, nem quando o corpo não é JSON.\n- [ ] Falha inesperada: 500, `internal_error`, \"Algo deu errado do nosso lado. Tente de novo em instantes.\" O log registra o tipo do erro, o método e o caminho. A mensagem do erro, o corpo do pedido, a query e o traceback não podem aparecer na resposta nem no log, inclusive no log do uvicorn.\n- [ ] CORS: só a origem de `ALLOWED_ORIGIN` passa, com `GET` e `POST` e o cabeçalho `Content-Type`. O pré-voo de outra origem é recusado com 400. Os erros, inclusive o 500, também saem com os cabeçalhos de CORS.\n- [ ] Testes de cada comportamento acima.",
+  "repo": "../../repos/vaga-portfolio-api",
+  "base": "d8fbe5b0ed11b123089d105272a0b8d03e56d00a",
+  "setup": [
+    "uv sync --locked"
+  ],
+  "note": "vaga-portfolio-api"
+}

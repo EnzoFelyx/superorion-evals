@@ -86,6 +86,32 @@ Se cumprir as três, o modo leve vira candidato a etapa grande, mas a regra do `
 
 **Limites que já conheço:** as execuções não são intercaladas com as das outras variantes, e eu já conhecia o resultado delas ao escrever estas metas.
 
+## Agentes por necessidade e tarefas em ordem
+
+Escrita antes de rodar. O modo leve mudou: vale em etapas de até 7 tarefas, faz as tarefas em ordem, chama pesquisador e testador só quando o texto dá motivo, tenta até duas correções e chama o revisor mesmo se elas falharem. Aqui são 3 tarefas novas, de 3 projetos meus, e pela primeira vez o pedido vem como uma lista:
+
+- `orion-match-erros`: todo erro de uma API em Python no mesmo formato, sem vazar dados, e CORS só para o site (5 tarefas).
+- `lexi-palavra-sem-resultado`: o card da palavra que o dicionário não encontrou fica apagado e acompanha o detalhe (5 tarefas).
+- `pinny-novo-cartao`: a folha de criar cartão, com prazo, histórico, aviso do filtro e notificações (7 tarefas).
+
+São duas variantes, `leve` e `completo`, 3 vezes cada: 18 execuções, uma volta inteira por vez, com o limite de US$ 4 por execução.
+
+**A pergunta:** chamar só os agentes necessários mantém a qualidade do time inteiro, por menos?
+
+**Metas**, com o resultado publicado do mesmo jeito se falharem:
+
+1. O `leve` não acerta menos que o `completo`.
+2. Ele não quebra nenhuma regra de qualidade contada.
+3. Toda execução dele traz testes da lógica nova.
+4. O custo por acerto é pelo menos 20% menor que o do `completo`.
+5. O tempo mediano é pelo menos 25% menor.
+
+Se uma das três primeiras falhar, a regra nova não vira o padrão. Ela também não será ajustada com base nestas tarefas.
+
+**Testes ocultos:** falham antes e passam com a solução real. Também aceitam, em cada tarefa, uma segunda solução certa, escrita de outro jeito, e reprovam a real com defeitos colocados de propósito (10, somando as três).
+
+**Limites que já conheço:** as soluções são públicas e foram feitas com a ajuda de agentes. São 9 execuções por variante: 1 acerto de diferença pode ser acaso. E, sem o `puro`, esta rodada não diz nada sobre o Claude Code sozinho.
+
 ## Rodadas
 
 - **piloto:** 2 tarefas, 3 variantes, uma execução de cada.

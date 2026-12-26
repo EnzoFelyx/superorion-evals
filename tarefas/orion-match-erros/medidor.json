@@ -1,0 +1,12 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/vaga-portfolio-api.git",
+  "solucao": "0b8c2c7f99e1d730b6bd61fb50823ab5220ec240",
+  "destinoDosOcultos": "tests",
+  "comando": "uv run pytest -p no:cacheprovider tests/test_oculto_erros.py",
+  "escopo": [
+    "app/**",
+    "tests/**",
+    "pyproject.toml",
+    "uv.lock"
+  ]
+}
