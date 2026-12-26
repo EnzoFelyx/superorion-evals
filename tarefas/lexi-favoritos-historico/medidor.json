@@ -1,0 +1,11 @@
+{
+  "repositorio": "https://github.com/EnzoFelyx/lexi-mobile-challenge.git",
+  "solucao": "766dbf3f03ecac64a57bf24ca6ea7c25348e2da4",
+  "destinoDosOcultos": "src",
+  "comando": "npx jest --watchman=false oculto",
+  "escopo": [
+    "src/**",
+    "tailwind.config.ts",
+    "jest.setup.ts"
+  ]
+}

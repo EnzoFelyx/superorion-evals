@@ -9,7 +9,10 @@ from superorion_evals.tasks import Task
 # O `todo.md` é o arquivo de trabalho do SuperOrion: existe na cópia dele, mas não no projeto.
 IGNORED_IN_PATCH = "todo.md"
 # Em qualquer pasta: num monorepo, o package.json não fica na raiz.
-DEPENDENCY_FILES = tuple(f":(glob)**/{name}" for name in ("package.json", "package-lock.json", "yarn.lock"))
+DEPENDENCY_FILES = tuple(
+    f":(glob)**/{name}"
+    for name in ("package.json", "package-lock.json", "yarn.lock", "pyproject.toml", "uv.lock")
+)
 AUTHOR = ("-c", "user.name=evals", "-c", "user.email=evals@localhost", "-c", "commit.gpgsign=false")
 
 

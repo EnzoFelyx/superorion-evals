@@ -1,5 +1,7 @@
 """Relatório em Markdown: a tabela completa, com as execuções que deram errado."""
 
+from collections import defaultdict
+
 from superorion_evals.grading import Grade
 from superorion_evals.metrics import summarize_all
 
@@ -15,6 +17,33 @@ def usd(value: float | None) -> str:
 def table(header: list[str], rows: list[list[str]]) -> str:
     lines = [header, ["---"] * len(header), *rows]
     return "\n".join(f"| {' | '.join(line)} |" for line in lines)
+
+
+def spread(values: list[float]) -> str:
+    """Do menor ao maior: com poucas execuções, isso diz mais do que uma média."""
+    low, high = usd(min(values)), usd(max(values))
+    return low if low == high else f"{low} a {high}"
+
+
+def task_rows(grades: list[Grade]) -> list[list[str]]:
+    groups: defaultdict[tuple[str, str], list[Grade]] = defaultdict(list)
+    for grade in grades:
+        groups[grade.task, grade.variant].append(grade)
+    rows = []
+    for (task, variant), items in sorted(groups.items()):
+        costs = [item.cost_usd for item in items if item.cost_usd is not None]
+        [summary] = summarize_all(items)
+        correct = f"{summary.correct} de {summary.runs}"
+        rows.append(
+            [
+                task,
+                variant,
+                correct,
+                usd(summary.cost_per_correct_usd),
+                spread(costs) if costs else "sem dado",
+            ]
+        )
+    return rows
 
 
 def build_report(grades: list[Grade]) -> str:
@@ -57,6 +86,11 @@ def build_report(grades: list[Grade]) -> str:
                         "Arquivos fora do escopo",
                     ],
                     summaries,
+                ),
+                "## Por tarefa",
+                table(
+                    ["Tarefa", "Variante", "Acertos", "Custo por acerto", "Custo de cada execução"],
+                    task_rows(grades),
                 ),
                 "## Todas as execuções",
                 table(
