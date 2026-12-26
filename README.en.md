@@ -8,16 +8,24 @@ How I evaluated my AI agent orchestrator: **with the same model and the same tas
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![MIT license](https://img.shields.io/badge/license-MIT-green)
 
-**Short answer:** on small tasks, no. Both got all 11 right. SuperOrion broke fewer quality rules, but it cost more and missed my cost goal on the first 7. On 4 smaller fixes, measured later, both cost about the same.
+**Short answer:** on large steps, it gets more right, at a higher cost. On small tasks, both get everything right.
 
-| On 11 real tasks | Claude Code alone | SuperOrion, light mode |
+| On 3 large steps, 3 runs each | Claude Code alone | SuperOrion, full mode |
+| --- | --- | --- |
+| Runs right | 7 of 9 | 9 of 9 (goal: 2 more) |
+| Cost per right run | US$ 1.49 | US$ 1.98, or 1.32x (goal: up to 1.3x) |
+| Median time | 6 min | 12 min |
+
+The behavior came out right in all 18 runs. Claude Code alone lost 2 because the tests it wrote failed lint and, in one of them, type checks too. [Details and caveats](#large-steps-on-3-repeated-tasks).
+
+| On 11 small tasks | Claude Code alone | SuperOrion, light mode |
 | --- | --- | --- |
 | Tasks right | 11 | 11 |
 | Quality rules broken | 2 | 0 |
 | Cost per right task, on 4 smaller fixes | 1x | 0.95x (goal: up to 1.3x) |
 | Cost per right task, on the first 7 tasks | 1x | 1.35x (goal: up to 1.3x) |
 
-The tasks are different, so [this does not prove the cost went down](#light-mode-with-fewer-reviews-on-4-new-tasks). Each task ran once per version: this is a signal, not proof.
+The tasks are different, so [this does not prove the cost went down](#light-mode-with-fewer-reviews-on-4-new-tasks). Each small task ran once per version: this is a signal, not proof.
 
 SuperOrion is private. This repository holds the tasks, the grader and the results, without its code, instructions or notes. Tasks, reports and code comments are in Portuguese.
 
@@ -44,11 +52,25 @@ flowchart LR
 | `completo` (full) | All of SuperOrion: agents, references, learnings and reviewer |
 | `sem-revisor` (no reviewer) | Same as full, minus the reviewer |
 
-A task is **right** when the agent finishes and all hidden tests pass, along with whatever lint and type checks the project has. Going over US$ 3 or 45 minutes counts as wrong. No run is discarded.
+A task is **right** when the agent finishes and all hidden tests pass, along with whatever lint and type checks the project has. Going over the spending limit (US$ 3, or US$ 4 on large steps) or 45 minutes counts as wrong. No run was discarded.
 
 ## Results
 
-### The four versions, on 5 tasks
+### Large steps, on 3 repeated tasks
+
+These are whole steps from my projects: the usage limits and the captcha of a Python API, and the favorites and history tabs of a React Native app. Each ran 3 times per version.
+
+| Task | `puro` | `completo` |
+| --- | --- | --- |
+| `orion-match-limites` | 3 of 3, US$ 1.48 | 3 of 3, US$ 2.20 |
+| `orion-match-captcha` | 2 of 3, US$ 1.09 | 3 of 3, US$ 1.34 |
+| `lexi-favoritos-historico` | 2 of 3, US$ 1.91 | 3 of 3, US$ 2.38 |
+
+The amount is the cost per right run. The goal of 2 more right runs was **met**, just barely, and the cost goal was **not**: it came out at 1.32x. Neither broke a quality rule.
+
+Three caveats: a 2-run difference out of 9 can still be chance. Leaving correctness aside, `completo` cost 1.70x as much as `puro`. And `leve`, which also runs lint, types and tests at the end, has not been measured on these steps yet.
+
+### The four versions, on 5 small tasks
 
 | Version | Right | Cost per right task | Against `puro` | Rules broken |
 | --- | --- | --- | --- | --- |
@@ -86,7 +108,7 @@ The right note reached the agent in 8 of 14 questions. The goal was 11: **not me
 
 ## Technical decisions
 
-- **Goals come before runs.** They were written before running, and the result is published even when it is bad. The cost is publishing three missed goals.
+- **Goals come before runs.** They were written before running, and the result is published even when it is bad. The cost is publishing four missed goals.
 - **Hidden tests, not another model giving grades.** The result is repeatable and does not depend on opinion. The cost is preparing and validating one test per task, with the risk of getting it wrong.
 - **The grader makes mistakes too, and they stay on record.** One hidden test rejected a valid solution. I fixed it and kept both grades: [the original](resultados/dificeis-nota-original/relatorio.md) and [the corrected one](resultados/dificeis/relatorio.md).
 - **There is a spending cap.** `rodar` stops before a run that could go over the cap, and later picks up where it stopped.
@@ -119,7 +141,7 @@ uv run evals qualidade piloto     # counts broken quality rules
 | `revisoes/` | The 20 changes used to measure the reviewer |
 | `src/superorion_evals/` | The grader, in strictly typed Python with no dependencies |
 | `resultados/` | Grades and reports for each round |
-| `tests/` | More than 50 tests for the grader itself |
+| `tests/` | More than 70 tests for the grader itself |
 
 ```bash
 uv run pytest && uv run ruff check && uv run mypy
@@ -127,7 +149,8 @@ uv run pytest && uv run ruff check && uv run mypy
 
 ## Known limits
 
-- There are 11 small tasks, all from my own React Native apps, with one run each. Results may differ on larger or different projects.
+- There are 14 tasks, all from my own projects: 12 in React Native and 2 in Python. The 11 small ones ran once per version, and the 3 large ones, 3 times. Results may differ on other projects.
+- The large steps were originally built with help from agents, and the API ones with SuperOrion itself.
 - The solutions are public on GitHub, and the agent's web search is not blocked. The report shows how many searches each run made.
 - The reviewer's defects were planted, not made by an agent, and turned out too easy to tell the two apart.
 - The search questions are not here, because they quote my notes.

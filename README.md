@@ -8,16 +8,24 @@ A avaliação que fiz do meu orquestrador de agentes de IA: **com o mesmo modelo
 
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white) ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
-**Resposta curta:** em tarefas pequenas, não. Os dois acertaram as 11. O SuperOrion quebrou menos regras de qualidade, mas custou mais e não cumpriu a minha meta de custo nas 7 primeiras. Em 4 correções menores, medidas depois, os dois custaram quase o mesmo.
+**Resposta curta:** em etapa grande, ele acerta mais, por um custo maior. Em tarefa pequena, os dois acertam tudo.
 
-| Em 11 tarefas reais | Claude Code sozinho | SuperOrion, modo leve |
+| Em 3 etapas grandes, 3 vezes cada | Claude Code sozinho | SuperOrion, modo completo |
+| --- | --- | --- |
+| Execuções certas | 7 de 9 | 9 de 9 (meta: 2 a mais) |
+| Custo por acerto | US$ 1,49 | US$ 1,98, ou 1,32 vez (meta: até 1,3) |
+| Tempo mediano | 6 min | 12 min |
+
+O comportamento saiu certo nas 18 execuções. O Claude Code sozinho perdeu 2 porque os testes que ele escreveu não passaram no lint e, em uma delas, nem nos tipos. [Detalhes e cuidados](#etapas-grandes-em-3-tarefas-repetidas).
+
+| Em 11 tarefas pequenas | Claude Code sozinho | SuperOrion, modo leve |
 | --- | --- | --- |
 | Tarefas certas | 11 | 11 |
 | Regras de qualidade quebradas | 2 | 0 |
 | Custo por acerto, em 4 correções menores | 1 vez | 0,95 vez (meta: até 1,3) |
 | Custo por acerto, nas 7 primeiras tarefas | 1 vez | 1,35 vez (meta: até 1,3) |
 
-As tarefas são diferentes, então [isso não prova que o custo caiu](#o-modo-leve-com-menos-revisões-em-4-tarefas-novas). Foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
+As tarefas são diferentes, então [isso não prova que o custo caiu](#o-modo-leve-com-menos-revisões-em-4-tarefas-novas). Nas pequenas, foi uma execução por tarefa em cada versão: é um sinal, não uma prova.
 
 O SuperOrion é privado. Aqui ficam as tarefas, o medidor e os resultados, sem o código, as instruções nem as notas dele.
 
@@ -44,11 +52,25 @@ flowchart LR
 | `completo` | SuperOrion inteiro: agentes, referências, aprendizados e revisor |
 | `sem-revisor` | Igual ao completo, menos o revisor |
 
-Uma tarefa está **certa** quando o agente termina e passam todos os testes ocultos, o lint e os tipos que o projeto tiver. Passar de US$ 3 ou de 45 minutos conta como erro. Nenhuma execução é descartada.
+Uma tarefa está **certa** quando o agente termina e passam todos os testes ocultos, o lint e os tipos que o projeto tiver. Passar do limite de gasto (US$ 3, ou US$ 4 nas etapas grandes) ou de 45 minutos conta como erro. Nenhuma execução foi descartada.
 
 ## Resultados
 
-### As quatro versões, em 5 tarefas
+### Etapas grandes, em 3 tarefas repetidas
+
+São etapas inteiras de projetos meus: os limites de uso e o captcha de uma API em Python, e as abas de favoritos e histórico de um app em React Native. Cada uma rodou 3 vezes em cada versão.
+
+| Tarefa | `puro` | `completo` |
+| --- | --- | --- |
+| `orion-match-limites` | 3 de 3, US$ 1,48 | 3 de 3, US$ 2,20 |
+| `orion-match-captcha` | 2 de 3, US$ 1,09 | 3 de 3, US$ 1,34 |
+| `lexi-favoritos-historico` | 2 de 3, US$ 1,91 | 3 de 3, US$ 2,38 |
+
+O valor é o custo por acerto. A meta de 2 acertos a mais foi **cumprida**, no limite, e a de custo, **não**: deu 1,32 vez. Nenhum dos dois quebrou regra de qualidade.
+
+Três cuidados: 2 acertos de diferença em 9 ainda podem ser acaso. Sem olhar os acertos, o `completo` custou 1,70 vez o `puro`. E o `leve`, que também roda lint, tipos e testes no fim, ainda não foi medido nessas etapas.
+
+### As quatro versões, em 5 tarefas pequenas
 
 | Versão | Acertos | Custo por acerto | Contra o `puro` | Regras quebradas |
 | --- | --- | --- | --- | --- |
@@ -86,7 +108,7 @@ A nota certa chegou ao agente em 8 de 14 perguntas. A meta era 11: **não cumpri
 
 ## Decisões técnicas
 
-- **As metas vêm antes das execuções.** Elas foram escritas antes de rodar, e o resultado sai mesmo quando é ruim. O custo é publicar três metas não cumpridas.
+- **As metas vêm antes das execuções.** Elas foram escritas antes de rodar, e o resultado sai mesmo quando é ruim. O custo é publicar quatro metas não cumpridas.
 - **O teste é oculto, e não outro modelo dando nota.** O resultado se repete e não depende de opinião. O custo é preparar e validar um teste por tarefa, com o risco de ele estar errado.
 - **O medidor também erra, e isso fica registrado.** Um teste oculto reprovava uma solução válida. Corrigi e guardei as duas notas: [a original](resultados/dificeis-nota-original/relatorio.md) e [a corrigida](resultados/dificeis/relatorio.md).
 - **Existe um teto de gasto.** O `rodar` para antes de uma execução que poderia passar do teto e depois continua de onde parou.
@@ -119,7 +141,7 @@ uv run evals qualidade piloto     # conta as regras de qualidade quebradas
 | `revisoes/` | As 20 mudanças usadas para medir o revisor |
 | `src/superorion_evals/` | O medidor, em Python com tipos estritos e sem dependências |
 | `resultados/` | As notas e os relatórios de cada rodada |
-| `tests/` | Mais de 50 testes do próprio medidor |
+| `tests/` | Mais de 70 testes do próprio medidor |
 
 ```bash
 uv run pytest && uv run ruff check && uv run mypy
@@ -127,7 +149,8 @@ uv run pytest && uv run ruff check && uv run mypy
 
 ## Limites conhecidos
 
-- São 11 tarefas pequenas, todas de apps meus em React Native, com uma execução de cada. O resultado pode ser outro em projetos maiores ou diferentes.
+- São 14 tarefas, todas de projetos meus: 12 em React Native e 2 em Python. As 11 pequenas rodaram uma vez em cada versão, e as 3 grandes, 3 vezes. O resultado pode ser outro em projetos diferentes.
+- As etapas grandes foram feitas originalmente com a ajuda de agentes, e as da API, com o próprio SuperOrion.
 - As soluções são públicas no GitHub, e a busca na web do agente não é bloqueada. O relatório mostra quantas buscas houve em cada execução.
 - Os defeitos do revisor foram plantados, não cometidos por um agente, e se mostraram fáceis demais para separar os dois.
 - As perguntas da busca ficam fora daqui, porque citam as minhas notas.
