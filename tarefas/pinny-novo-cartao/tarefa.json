@@ -1,0 +1,11 @@
+{
+  "id": "pinny-novo-cartao",
+  "title": "Folha para criar um cartão",
+  "prompt": "O \"Adicionar cartão\" do quadro ainda cria um cartão de exemplo com título sorteado. Troque por uma folha de verdade.\n\n- [ ] Rota `/card/new?columnId=<id da coluna>`, numa folha nativa como as de pasta nova. O \"Adicionar cartão\" (pé da coluna, estado vazio e menu da coluna) passa a abri-la, e o cartão de exemplo do botão deixa de existir. `columnId` que não é um UUID volta para a tela inicial.\n- [ ] A folha tem o campo \"Título do cartão\" e o botão \"Criar cartão\", desligado enquanto o título está vazio ou só tem espaços. Criar grava o título sem espaços nas pontas, põe o cartão no fim da coluna e fecha a folha, sem abrir o detalhe.\n- [ ] A linha \"Data e horário\" é um interruptor que começa desligado. Ligado, mostra o seletor nativo de dia e horário, começando amanhã às 9h, e o cartão é gravado com o lembrete padrão do app. Desligado de novo, o cartão sai sem prazo e sem lembrete.\n- [ ] Criar entra no histórico como \"Criação\", e desfazer apaga o cartão. Se gravar falhar, a folha continua aberta, com o título digitado e a mensagem de erro de gravação que o app já usa.\n- [ ] Se o filtro ou a busca do quadro esconderem o cartão novo, aparece o aviso que já existe para isso (\"Cartão criado, mas escondido pelos filtros\").\n- [ ] Na primeira vez que um cartão é criado com lembrete e a permissão de notificações ainda não foi pedida, a folha que explica as notificações (`/permissions/notifications`) abre em seguida, como já acontece na folha de prazo.\n- [ ] Testes de cada comportamento acima.",
+  "repo": "../../repos/pinny",
+  "base": "804a1f826c816ec36cac98bc19cb71ee7c393884",
+  "setup": [
+    "npm --prefix mobile/Pinny ci --no-audit --no-fund"
+  ],
+  "note": "Pinny"
+}

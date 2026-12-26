@@ -1,0 +1,11 @@
+{
+  "id": "lexi-palavra-sem-resultado",
+  "title": "Card apagado para palavra sem resultado",
+  "prompt": "Na lista de palavras, quem já abriu uma palavra que o dicionário não encontrou não tem como saber disso antes de abrir de novo. Deixe o card dessas palavras apagado, sem tirar a palavra da lista.\n\n- [ ] Ler do cache do aparelho (`word_cache`) as palavras cuja última busca não teve resultado. Só valem as que ainda estão no prazo que o app já usa para o \"Word not found\"; vencidas contam como normais.\n- [ ] Na aba Word list, o card dessas palavras fica apagado, com fundo e texto mais fracos vindos do tema, e continua abrindo o detalhe. O leitor de tela ouve a dica \"No result the last time. Opens the word to try again\" em inglês e \"Sem resultado na última busca. Abre a palavra para tentar de novo\" em português. Os outros cards continuam como estão.\n- [ ] A lista acompanha o detalhe na hora, sem reabrir o app: o card apaga quando a busca de uma palavra termina sem resultado e volta ao normal quando uma nova tentativa a encontra.\n- [ ] É só um detalhe visual: se a leitura dessas palavras falhar, a lista aparece normal, sem tela de erro.\n- [ ] Testes de cada comportamento acima.",
+  "repo": "../../repos/lexi-mobile-challenge",
+  "base": "13fd13dae3c731100a10889e63ab040e96f67f2a",
+  "setup": [
+    "npm ci --no-audit --no-fund"
+  ],
+  "note": "Lexi"
+}
