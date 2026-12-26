@@ -72,7 +72,7 @@ O SuperOrion se justifica em etapa grande se cumprir a 1 ou a 2, e também a 3. 
 
 ## Modo leve nas etapas grandes
 
-Escrita antes de rodar, em 2026-12-26. Nas etapas grandes, o `completo` acertou 9 de 9 por 1,32 vez o custo do `puro`. Aqui são as mesmas 3 etapas, 3 vezes cada, só com `leve`: 9 execuções, com teto de US$ 15 e o mesmo limite de US$ 4 por execução. O `puro` e o `completo` vêm da rodada `etapas-grandes`.
+Escrita antes de rodar, em 2026-12-26: às 14h02, um minuto antes da primeira execução. O commit das metas veio só depois, junto com o resultado, então o histórico do git não mostra essa ordem. Nas etapas grandes, o `completo` acertou 9 de 9 por 1,32 vez o custo do `puro`. Aqui são as mesmas 3 etapas, 3 vezes cada, só com `leve`: 9 execuções, com teto de US$ 15 e o mesmo limite de US$ 4 por execução. O `puro` e o `completo` vêm da rodada `etapas-grandes`.
 
 **A pergunta:** um agente só, com as verificações do SuperOrion, chega ao mesmo que o time todo gastando menos?
 
@@ -125,7 +125,7 @@ Pela regra escrita antes, o `completo` se justifica em etapa grande. Quatro cuid
 - As 18 execuções passaram em todos os testes ocultos: o comportamento saiu certo nas duas variantes. As 2 erradas do `puro` caíram no lint e, em uma delas, também nos tipos, sempre nos arquivos de teste que ele escreveu. A diferença foi entregar o trabalho pronto.
 - Por execução, sem olhar os acertos, o `completo` custou 1,70 vez o `puro` e levou o dobro do tempo (mediana de 12 minutos contra 6).
 - São 9 execuções de cada: 2 acertos de diferença ainda podem ser acaso.
-- O `leve` não foi medido nestas etapas. Ele também roda lint, tipos e testes no fim, e pode chegar ao mesmo resultado por menos.
+- O `leve` não foi medido nesta rodada, e sim na seguinte. Ele também roda lint, tipos e testes no fim, e pode chegar ao mesmo resultado por menos.
 - **etapas-grandes-leve:** as mesmas 3 etapas, só com `leve`, 3 vezes cada (9 execuções, US$ 14,02). O teto subiu de US$ 15 para US$ 18 depois da primeira volta, porque o medidor reserva US$ 4 antes de cada execução e a última não caberia. Nenhuma foi cortada pela cota.
 
 | Meta | `puro` | `leve` | `completo` | Cumprida |
