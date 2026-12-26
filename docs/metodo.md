@@ -96,6 +96,21 @@ Uma observação dessa rodada, feita depois do resultado e que não muda a nota:
 
 Três cuidados com essa rodada, escritos depois do resultado. As tarefas são menores que as das rodadas anteriores, então 0,95 e 1,35 não se comparam. O revisor não foi chamado em nenhuma, e a regra antiga o chamaria só em `memory-entrada-acessivel`. E a diferença de 5% pode ser acaso. Em `marketplace-toque-repetido`, o projeto não tinha lint nem tipos para rodar naquele commit: a nota vem só dos testes ocultos.
 
+- **etapas-grandes:** as 3 etapas grandes, com `puro` e `completo`, 3 vezes cada (18 execuções, US$ 28,22). Nenhuma foi cortada pela cota.
+
+| Meta | `puro` | `completo` | Cumprida |
+| --- | --- | --- | --- |
+| Acertar 2 execuções a mais | 7 de 9 | 9 de 9 | sim, no limite |
+| Custo por acerto de até 1,3 vez | US$ 1,49 | US$ 1,98 (1,32 vez) | **não** |
+| Não quebrar mais regras de qualidade | 0 | 0 | sim |
+
+Pela regra escrita antes, o `completo` se justifica em etapa grande. Quatro cuidados, escritos depois do resultado:
+
+- As 18 execuções passaram em todos os testes ocultos: o comportamento saiu certo nas duas variantes. As 2 erradas do `puro` caíram no lint e, em uma delas, também nos tipos, sempre nos arquivos de teste que ele escreveu. A diferença foi entregar o trabalho pronto.
+- Por execução, sem olhar os acertos, o `completo` custou 1,70 vez o `puro` e levou o dobro do tempo (mediana de 12 minutos contra 6).
+- São 9 execuções de cada: 2 acertos de diferença ainda podem ser acaso.
+- O `leve` não foi medido nestas etapas. Ele também roda lint, tipos e testes no fim, e pode chegar ao mesmo resultado por menos.
+
 ## O revisor
 
 `evals revisoes` mede só o agente revisor do SuperOrion: ele acha o defeito, e quantas vezes reclama à toa?
