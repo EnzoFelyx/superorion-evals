@@ -70,6 +70,22 @@ O SuperOrion se justifica em etapa grande se cumprir a 1 ou a 2, e também a 3. 
 - As soluções são públicas. As buscas na web aparecem no relatório.
 - São 9 execuções por variante, em 3 tarefas: uma diferença de 1 acerto pode ser acaso.
 
+## Modo leve nas etapas grandes
+
+Escrita antes de rodar, em 2026-12-26. Nas etapas grandes, o `completo` acertou 9 de 9 por 1,32 vez o custo do `puro`. Aqui são as mesmas 3 etapas, 3 vezes cada, só com `leve`: 9 execuções, com teto de US$ 15 e o mesmo limite de US$ 4 por execução. O `puro` e o `completo` vêm da rodada `etapas-grandes`.
+
+**A pergunta:** um agente só, com as verificações do SuperOrion, chega ao mesmo que o time todo gastando menos?
+
+**Metas**, com o resultado publicado do mesmo jeito se falharem:
+
+1. Acertar pelo menos 8 das 9. Uma diferença de 1 acerto pode ser acaso.
+2. Custar por acerto até 1,3 vez o `puro`.
+3. Não quebrar mais regras de qualidade do que o `puro`, que não quebrou nenhuma.
+
+Se cumprir as três, o modo leve vira candidato a etapa grande, mas a regra do `orion run` só muda depois de confirmar em tarefas novas. Se não cumprir, o completo continua como está.
+
+**Limites que já conheço:** as execuções não são intercaladas com as das outras variantes, e eu já conhecia o resultado delas ao escrever estas metas.
+
 ## Rodadas
 
 - **piloto:** 2 tarefas, 3 variantes, uma execução de cada.
@@ -110,6 +126,20 @@ Pela regra escrita antes, o `completo` se justifica em etapa grande. Quatro cuid
 - Por execução, sem olhar os acertos, o `completo` custou 1,70 vez o `puro` e levou o dobro do tempo (mediana de 12 minutos contra 6).
 - São 9 execuções de cada: 2 acertos de diferença ainda podem ser acaso.
 - O `leve` não foi medido nestas etapas. Ele também roda lint, tipos e testes no fim, e pode chegar ao mesmo resultado por menos.
+- **etapas-grandes-leve:** as mesmas 3 etapas, só com `leve`, 3 vezes cada (9 execuções, US$ 14,02). O teto subiu de US$ 15 para US$ 18 depois da primeira volta, porque o medidor reserva US$ 4 antes de cada execução e a última não caberia. Nenhuma foi cortada pela cota.
+
+| Meta | `puro` | `leve` | `completo` | Cumprida |
+| --- | --- | --- | --- | --- |
+| Acertar pelo menos 8 das 9 | 7 | 8 | 9 | sim, no limite |
+| Custo por acerto de até 1,3 vez | US$ 1,49 | US$ 1,75 (1,17 vez) | US$ 1,98 (1,32 vez) | sim |
+| Não quebrar mais regras de qualidade | 0 | 0 | 0 | sim |
+
+O `leve` vira candidato a etapa grande, e a regra do `orion run` só muda depois de confirmar em tarefas novas. Cuidados, escritos depois do resultado:
+
+- As 9 passaram em todos os testes ocultos. A errada caiu nos tipos, num arquivo de teste que o agente escreveu.
+- Por execução, sem olhar os acertos, o `leve` custou 1,34 vez o `puro`. O tempo mediano foi de 7 minutos, contra 6 do `puro` e 12 do `completo`.
+- O revisor entrou em 7 das 9. Nas outras 2, uma verificação falhou duas vezes, e o modo leve termina sem chamar o revisor quando isso acontece. Uma delas é a errada; na outra, o que falhou foi só a formatação, que não conta na nota.
+- 1 acerto de diferença em 9 pode ser acaso: isto não mostra que o `leve` acerta mais que o `puro`, nem menos que o `completo`.
 
 ## O revisor
 
