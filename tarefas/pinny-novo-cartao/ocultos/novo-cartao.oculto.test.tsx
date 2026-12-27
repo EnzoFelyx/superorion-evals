@@ -291,11 +291,15 @@ describe('no quadro', () => {
     const { result, todo } = await openBoard();
     await act(async () => result.current.search.start());
     await act(async () => result.current.search.setQuery('estudar'));
-    await openSheet(todo.id);
+    const first = await openSheet(todo.id);
 
     await typeTitle('Estudar inglês');
     await create();
     expect(snackbarStore.getSnapshot()?.message).not.toBe(ptBR.board.filter.newCardHidden);
+    // No app a folha fecha depois de criar: o cartão seguinte sai de uma folha nova. Uma solução
+    // pode travar o botão depois do primeiro toque, para não criar o cartão duas vezes.
+    await first.unmount();
+    await openSheet(todo.id);
 
     await typeTitle('Dentista');
     await create();
