@@ -52,7 +52,7 @@ flowchart LR
 | `completo` (full) | All of SuperOrion: agents, references, learnings and reviewer |
 | `sem-revisor` (no reviewer) | Same as full, minus the reviewer |
 
-A task is **right** when the agent finishes and all hidden tests pass, along with whatever lint and type checks the project has. Going over the spending limit (US$ 3, or US$ 4 on large steps) or 45 minutes counts as wrong. No run was discarded.
+A task is **right** when the agent finishes and all hidden tests pass, along with whatever lint and type checks the project has. Going over the spending limit (US$ 3, or US$ 4 on repeated rounds) or 45 minutes counts as wrong. Only one run was left out of the scores: my plan's quota cut it short, and it was run again.
 
 ## Results
 
@@ -68,7 +68,23 @@ These are whole steps from my projects: the usage limits and the captcha of a Py
 
 The amount is the cost per right run. `completo` **met** its goal of 2 more right runs, just barely, and **missed** the cost goal: it came out at 1.32x. `leve`, measured later, **met** its goals: at least 8 right, also just barely, and up to 1.3x the cost. None of them broke a quality rule.
 
-Three caveats: a difference of 1 or 2 runs out of 9 can still be chance. Leaving correctness aside, `completo` cost 1.70x as much as `puro`, and `leve` 1.34x. And `leve` only becomes the default on large steps after new tasks confirm it.
+Three caveats: a difference of 1 or 2 runs out of 9 can still be chance. Leaving correctness aside, `completo` cost 1.70x as much as `puro`, and `leve` 1.34x. And `leve` would only become the default on large steps after new tasks confirmed it, which is the round below.
+
+### Only the agents a step needs, on 3 new tasks
+
+After that, `leve` started covering steps of up to 7 tasks, done in order, and calling the researcher and tester only when the request gives a reason. I measured it against `completo` on 3 new requests written as lists, 3 times each.
+
+| Goal | `leve` | `completo` | Met |
+| --- | --- | --- | --- |
+| No fewer right runs | 9 of 9 | 9 of 9 | yes |
+| No quality rule broken | 0 | 0 | yes |
+| Tests in every run | 9 of 9 | 9 of 9 | yes |
+| Cost per right run 20% lower | US$ 1.42 | US$ 1.53 | **no**: 8% lower |
+| Median time 25% lower | 274 s | 335 s | **no**: 18% lower |
+
+Quality held, and the savings were smaller than I expected. With 9 runs each, an 8% difference can be chance.
+
+The first score was different: 6 of 9 against 8 of 9. One of my hidden tests failed solutions that lock the button against a double tap. I fixed the test and kept [both scores](docs/metodo.md#agentes-por-necessidade-o-resultado).
 
 ### The four versions, on 5 small tasks
 
@@ -110,7 +126,7 @@ The right note reached the agent in 8 of 14 questions. The goal was 11: **not me
 
 - **Goals come before runs.** They were written before running, and the result is published even when it is bad. The cost is publishing four missed goals.
 - **Hidden tests, not another model giving grades.** The result is repeatable and does not depend on opinion. The cost is preparing and validating one test per task, with the risk of getting it wrong.
-- **The grader makes mistakes too, and they stay on record.** One hidden test rejected a valid solution. I fixed it and kept both grades: [the original](resultados/dificeis-nota-original/relatorio.md) and [the corrected one](resultados/dificeis/relatorio.md).
+- **The grader makes mistakes too, and they stay on record.** One hidden test rejected a valid solution. I fixed it and kept both grades: [the original](resultados/dificeis-nota-original/relatorio.md) and [the corrected one](resultados/dificeis/relatorio.md). It happened again in the [`agentes-necessarios` round](#only-the-agents-a-step-needs-on-3-new-tasks).
 - **There is a spending cap.** `rodar` stops before a run that could go over the cap, and later picks up where it stopped.
 
 ## Running it
@@ -149,7 +165,7 @@ uv run pytest && uv run ruff check && uv run mypy
 
 ## Known limits
 
-- There are 14 tasks, all from my own projects: 12 in React Native and 2 in Python. The 11 small ones ran once per version, and the 3 large ones, 3 times. Results may differ on other projects.
+- There are 17 tasks, all from my own projects: 14 in React Native and 3 in Python. The 11 small ones ran once per version, and the other 6, 3 times. Results may differ on other projects.
 - The large steps were originally built with help from agents, and the API ones with SuperOrion itself.
 - The solutions are public on GitHub, and the agent's web search is not blocked. The report shows how many searches each run made.
 - The reviewer's defects were planted, not made by an agent, and turned out too easy to tell the two apart.
