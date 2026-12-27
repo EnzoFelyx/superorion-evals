@@ -167,6 +167,26 @@ O `leve` vira candidato a etapa grande, e a regra do `orion run` só muda depois
 - O revisor entrou em 7 das 9. Nas outras 2, uma verificação falhou duas vezes, e o modo leve termina sem chamar o revisor quando isso acontece. Uma delas é a errada; na outra, o que falhou foi só a formatação, que não conta na nota.
 - 1 acerto de diferença em 9 pode ser acaso: isto não mostra que o `leve` acerta mais que o `puro`, nem menos que o `completo`.
 
+### Agentes por necessidade, o resultado
+
+- **agentes-necessarios:** as 3 tarefas novas, com `leve` e `completo`, 3 vezes cada (18 execuções, US$ 28,18 com a parte cortada). Uma execução do Pinny foi cortada pela cota do plano, saiu da nota e foi refeita.
+
+| Meta | `leve` | `completo` | Cumprida |
+| --- | --- | --- | --- |
+| Não acertar menos | 9 de 9 | 9 de 9 | sim |
+| Nenhuma regra de qualidade quebrada | 0 | 0 | sim |
+| Testes da lógica nova em toda execução | 9 de 9 | 9 de 9 | sim |
+| Custo por acerto pelo menos 20% menor | US$ 1,42 | US$ 1,53 | **não**: 8% menor |
+| Tempo mediano pelo menos 25% menor | 274 s | 335 s | **não**: 18% menor |
+
+**Esta rodada tem duas notas.** Na primeira, em `resultados/agentes-necessarios-nota-original/`, o `leve` acertou 6 de 9 (US$ 2,12 por acerto) e o `completo`, 8 de 9 (US$ 1,72). As 4 erradas caíram no mesmo teste oculto do `pinny-novo-cartao`, que criava dois cartões na mesma folha. No app ela fecha depois do primeiro, e essas soluções travam o botão contra toque duplo, então o segundo cartão nem era gravado. Só vi o erro depois do resultado. O teste agora abre uma folha nova para o segundo cartão, e continua reprovando a solução que não avisa. A nota corrigida, das mesmas execuções, está em `resultados/agentes-necessarios/`.
+
+Pela regra escrita antes, a mudança pode virar o padrão, porque as três metas de qualidade foram cumpridas. Cuidados, escritos depois do resultado:
+
+- A economia foi pequena porque, sem o testador, o Claude principal escreve os testes: ele custou cerca de US$ 10,48 no `leve` e US$ 8,19 no `completo`, onde o testador levou mais US$ 3,58. A divisão por agente é uma estimativa pelos tokens.
+- O revisor foi chamado nas 18 execuções. Nenhuma chamou o pesquisador nem buscou na web.
+- São 9 execuções de cada: uma diferença de 8% no custo pode ser acaso.
+
 ## O revisor
 
 `evals revisoes` mede só o agente revisor do SuperOrion: ele acha o defeito, e quantas vezes reclama à toa?

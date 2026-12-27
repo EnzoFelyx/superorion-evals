@@ -52,7 +52,7 @@ flowchart LR
 | `completo` | SuperOrion inteiro: agentes, referências, aprendizados e revisor |
 | `sem-revisor` | Igual ao completo, menos o revisor |
 
-Uma tarefa está **certa** quando o agente termina e passam todos os testes ocultos, o lint e os tipos que o projeto tiver. Passar do limite de gasto (US$ 3, ou US$ 4 nas etapas grandes) ou de 45 minutos conta como erro. Nenhuma execução foi descartada.
+Uma tarefa está **certa** quando o agente termina e passam todos os testes ocultos, o lint e os tipos que o projeto tiver. Passar do limite de gasto (US$ 3, ou US$ 4 nas rodadas repetidas) ou de 45 minutos conta como erro. Só uma execução saiu da nota: a cota do meu plano a cortou no meio, e ela foi refeita.
 
 ## Resultados
 
@@ -68,7 +68,23 @@ São etapas inteiras de projetos meus: os limites de uso e o captcha de uma API 
 
 O valor é o custo por acerto. O `completo` **cumpriu** a meta de 2 acertos a mais, no limite, e **não** a de custo: deu 1,32 vez. O `leve`, medido depois, **cumpriu** as dele: pelo menos 8 certas, também no limite, e até 1,3 vez o custo. Ninguém quebrou regra de qualidade.
 
-Três cuidados: 1 ou 2 acertos de diferença em 9 ainda podem ser acaso. Sem olhar os acertos, o `completo` custou 1,70 vez o `puro`, e o `leve`, 1,34 vez. E o `leve` só vira padrão em etapa grande depois de confirmar em tarefas novas.
+Três cuidados: 1 ou 2 acertos de diferença em 9 ainda podem ser acaso. Sem olhar os acertos, o `completo` custou 1,70 vez o `puro`, e o `leve`, 1,34 vez. E o `leve` só viraria padrão em etapa grande depois de confirmar em tarefas novas, o que fiz na rodada abaixo.
+
+### Só os agentes necessários, em 3 tarefas novas
+
+Depois disso, o `leve` passou a valer em etapas de até 7 tarefas, feitas em ordem, e a chamar pesquisador e testador só quando o pedido dá motivo. Medi contra o `completo` em 3 pedidos novos, em lista, 3 vezes cada.
+
+| Meta | `leve` | `completo` | Cumprida |
+| --- | --- | --- | --- |
+| Não acertar menos | 9 de 9 | 9 de 9 | sim |
+| Nenhuma regra de qualidade quebrada | 0 | 0 | sim |
+| Testes em toda execução | 9 de 9 | 9 de 9 | sim |
+| Custo por acerto 20% menor | US$ 1,42 | US$ 1,53 | **não**: 8% menor |
+| Tempo mediano 25% menor | 274 s | 335 s | **não**: 18% menor |
+
+A qualidade se manteve, e a economia foi menor do que eu esperava. Com 9 execuções de cada, uma diferença de 8% pode ser acaso.
+
+A primeira nota foi outra: 6 de 9 contra 8 de 9. Um teste oculto meu reprovava quem trava o botão contra toque duplo. Corrigi o teste e guardei [as duas notas](docs/metodo.md#agentes-por-necessidade-o-resultado).
 
 ### As quatro versões, em 5 tarefas pequenas
 
@@ -110,7 +126,7 @@ A nota certa chegou ao agente em 8 de 14 perguntas. A meta era 11: **não cumpri
 
 - **As metas vêm antes das execuções.** Elas foram escritas antes de rodar, e o resultado sai mesmo quando é ruim. O custo é publicar quatro metas não cumpridas.
 - **O teste é oculto, e não outro modelo dando nota.** O resultado se repete e não depende de opinião. O custo é preparar e validar um teste por tarefa, com o risco de ele estar errado.
-- **O medidor também erra, e isso fica registrado.** Um teste oculto reprovava uma solução válida. Corrigi e guardei as duas notas: [a original](resultados/dificeis-nota-original/relatorio.md) e [a corrigida](resultados/dificeis/relatorio.md).
+- **O medidor também erra, e isso fica registrado.** Um teste oculto reprovava uma solução válida. Corrigi e guardei as duas notas: [a original](resultados/dificeis-nota-original/relatorio.md) e [a corrigida](resultados/dificeis/relatorio.md). Aconteceu de novo na rodada [`agentes-necessarios`](#só-os-agentes-necessários-em-3-tarefas-novas).
 - **Existe um teto de gasto.** O `rodar` para antes de uma execução que poderia passar do teto e depois continua de onde parou.
 
 ## Como rodar
@@ -149,7 +165,7 @@ uv run pytest && uv run ruff check && uv run mypy
 
 ## Limites conhecidos
 
-- São 14 tarefas, todas de projetos meus: 12 em React Native e 2 em Python. As 11 pequenas rodaram uma vez em cada versão, e as 3 grandes, 3 vezes. O resultado pode ser outro em projetos diferentes.
+- São 17 tarefas, todas de projetos meus: 14 em React Native e 3 em Python. As 11 pequenas rodaram uma vez em cada versão, e as outras 6, 3 vezes. O resultado pode ser outro em projetos diferentes.
 - As etapas grandes foram feitas originalmente com a ajuda de agentes, e as da API, com o próprio SuperOrion.
 - As soluções são públicas no GitHub, e a busca na web do agente não é bloqueada. O relatório mostra quantas buscas houve em cada execução.
 - Os defeitos do revisor foram plantados, não cometidos por um agente, e se mostraram fáceis demais para separar os dois.
